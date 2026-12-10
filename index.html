@@ -1357,6 +1357,23 @@ function cardHTML(l){
     websiteHTML(l) +
     '<a class="viewbtn" href="#/listing/' + l.id + '">View Listing</a></div></article>';
 }
+function combinedCardHTML(g){
+  var first = g[0];
+  var names = g.map(function(l){ return svc(l.service).name; }).join(" \u00b7 ");
+  var call = first;
+  g.forEach(function(l){ if (l.service === "emergency") call = l; });
+  var about = ABOUT_BASE + " Plumbing, electrical, HVAC, roofing, garage doors, appliance repair, painting, handyman work and 24/7 emergency help \u2014 every service with its own direct number, all in one place.";
+  return '<article class="card ad">' +
+    '<div class="top"><div class="avatar" aria-hidden="true">' + esc(first.business.charAt(0)) + '</div>' +
+    '<div><h3><a href="/blog/easytofix-homes-one-call-every-service/">' + esc(first.business) + '</a></h3>' +
+    '<div class="svc">' + esc(names) + ' \u00b7 ' + esc(first.city) + ', ' + esc(first.state) + '</div></div>' +
+    '<div class="badges"><span class="badge badge-sponsored">\u2605 Sponsored</span></div></div>' +
+    '<div class="meta"><span>\u25b8 ' + esc(first.area) + '</span><span>\u25b8 ' + esc(first.hours) + '</span><span class="badge badge-open">Open Now</span></div>' +
+    '<p class="about">' + esc(about) + '</p>' +
+    '<div class="actions"><a class="callbtn" href="' + telHref(call.phone) + '">' + PHONE_SVG + ' Call ' + esc(call.phone) + '</a>' +
+    websiteHTML(first) +
+    '<a class="viewbtn" href="/blog/easytofix-homes-one-call-every-service/">All Services &amp; Numbers</a></div></article>';
+}
 function emptyHTML(contextText){
   return '<div class="empty"><h3>No pros listed here yet — be the first, it’s free</h3>' +
     '<p>' + esc(contextText) + '</p>' +
@@ -1560,7 +1577,12 @@ function renderHome(){
   var ads = LISTINGS.filter(function(l){ return l.tier==="advertised"; });
   /* Latest = most recently published FREE listings only — never a repeat of the Sponsored cards above. */
   var latest = LISTINGS.filter(function(l){ return l.tier!=="advertised"; }).slice().reverse();
-  document.getElementById("home-advertised").innerHTML = ads.length ? ads.map(cardHTML).join("") : emptyHTML("No advertised pros yet.");
+  document.getElementById("home-advertised").innerHTML = (function(){
+    if (!ads.length){ return emptyHTML("No advertised pros yet."); }
+    var byBiz = {}, order = [];
+    ads.forEach(function(l){ if (!byBiz[l.business]){ byBiz[l.business] = []; order.push(l.business); } byBiz[l.business].push(l); });
+    return order.map(function(b){ var g = byBiz[b]; return g.length === 1 ? cardHTML(g[0]) : combinedCardHTML(g); }).join("");
+  })();
   document.getElementById("home-latest").innerHTML = latest.length ? latest.map(cardHTML).join("") :
     '<div class="empty"><h3>No free Published listings yet — yours could be the first</h3>' +
     '<p>The directory just opened. Every business above is a paid Advertised placement; this space is reserved for free Published listings, newest first.</p>' +
