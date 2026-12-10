@@ -1280,10 +1280,10 @@ var LISTINGS = [
   { id:"easytofix-electrical", business:"EasyToFix Homes", service:"electrical", phone:"(866) 687-4517", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Electrical services include panel upgrades, wiring and rewiring, lighting installation, ceiling fans, and fault troubleshooting." },
-  { id:"easytofix-garage-doors", business:"EasyToFix Homes", service:"garage-doors", phone:"(831) 293-1196", tier:"advertised",
+  { id:"easytofix-garage-doors", business:"EasyToFix Homes", service:"garage-doors", phone:"(386) 296-6181", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Garage door services include broken spring replacement, opener repair and installation, off-track doors, and new door installation." },
-  { id:"easytofix-roofing", business:"EasyToFix Homes", service:"roofing", phone:"(844) 211-0179", tier:"advertised",
+  { id:"easytofix-roofing", business:"EasyToFix Homes", service:"roofing", phone:"(833) 461-1023", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Roofing services include leak repair, shingle replacement, full roof replacement, and storm-damage response." },
   { id:"easytofix-appliances", business:"EasyToFix Homes", service:"appliances", phone:"(323) 831-1502", tier:"advertised",
@@ -1295,7 +1295,7 @@ var LISTINGS = [
   { id:"easytofix-painting", business:"EasyToFix Homes", service:"painting", phone:"(321) 478-0719", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Painting services include interior and exterior painting, cabinet refinishing, drywall patching, and color consultation." },
-  { id:"easytofix-handyman", business:"EasyToFix Homes", service:"handyman", phone:"(831) 293-1196", tier:"advertised",
+  { id:"easytofix-handyman", business:"EasyToFix Homes", service:"handyman", phone:"(386) 296-6181", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Handyman services include minor home repairs, furniture assembly, TV and shelf mounting, drywall patching, door and lock fixes, and general home maintenance." },
   { id:"easytofix-emergency", business:"EasyToFix Homes", service:"emergency", phone:"(386) 296-6181", tier:"advertised",
@@ -1722,6 +1722,37 @@ function renderLanding(citySlug, serviceSlug){
    home and the market, the article says so and tells the reader how to get
    a real quote. Each article ends with a CTA to the matching service. */
 var ARTICLES = [
+  { slug:"easytofix-homes-one-call-every-service",
+    title:"EasyToFix Homes: Every Home Service, One Call",
+    category:"Home Services", service:"emergency", minutes:5, date:"December 2026",
+    excerpt:"One company for the whole house. EasyToFix Homes covers nine home services from one dispatch in Miami Beach, FL - each with its own direct number. Here is every service and every number, in one place.",
+    photo:"blog/florida-suburban-street-palm-trees.jpg", photoAlt:"A South Florida street lined with palm trees",
+    body:[
+      "<p>EasyToFix Homes is a nationwide home-services dispatch company founded by Muhammad Mudassir Yaseen and based in Miami Beach, FL. It is open 24 hours, 7 days a week. Instead of hunting down a different company for every job around the house, you call one dispatch and get connected with a local pro for that trade - day or night.</p>",
+      "<p>Each service has its own direct line, so your call lands with the right crew from the start. Here is every service, what it covers, and the number to call.</p>",
+      "<h3>Plumbing - (844) 578-1727</h3>",
+      "<p>Leak detection and repair, drain cleaning, water heaters, repiping, and emergency shut-off help. Call <a href='tel:+18445781727'>(844) 578-1727</a>.</p>",
+      "<h3>Electrical - (866) 687-4517</h3>",
+      "<p>Panel upgrades, wiring and rewiring, lighting installation, ceiling fans, and fault troubleshooting. Call <a href='tel:+18666874517'>(866) 687-4517</a>.</p>",
+      "<h3>HVAC - (858) 955-0579</h3>",
+      "<p>AC repair and installation, heating and furnace service, tune-ups, and duct work. Call <a href='tel:+18589550579'>(858) 955-0579</a>.</p>",
+      "<h3>Roofing - (833) 461-1023</h3>",
+      "<p>Leak repair, shingle replacement, full roof replacement, and storm-damage response. Call <a href='tel:+18334611023'>(833) 461-1023</a>.</p>",
+      "<h3>Garage Doors - (386) 296-6181</h3>",
+      "<p>Broken spring replacement, opener repair and installation, off-track doors, and new door installation. Call <a href='tel:+13862966181'>(386) 296-6181</a>.</p>",
+      "<h3>Appliance Repair - (323) 831-1502</h3>",
+      "<p>Refrigerator, washer, dryer, oven, and dishwasher repair for all major brands. Call <a href='tel:+13238311502'>(323) 831-1502</a>.</p>",
+      "<h3>Painting - (321) 478-0719</h3>",
+      "<p>Interior and exterior painting, cabinet refinishing, drywall patching, and color consultation. Call <a href='tel:+13214780719'>(321) 478-0719</a>.</p>",
+      "<h3>Handyman - (386) 296-6181</h3>",
+      "<p>Minor home repairs, furniture assembly, TV and shelf mounting, drywall patching, door and lock fixes, and general home maintenance. Call <a href='tel:+13862966181'>(386) 296-6181</a>.</p>",
+      "<h3>24/7 Emergency - (386) 296-6181</h3>",
+      "<p>Burst pipes, major leaks, power problems, and any urgent home repair - nights, weekends, and holidays. Call <a href='tel:+13862966181'>(386) 296-6181</a>.</p>",
+      "<h3>How it works</h3>",
+      "<p>Call the number for your job and tell dispatch what is going on. You get connected with a local pro for that trade, you agree the work and the price with the business directly, and you pay the business directly.</p>",
+      "<h3>The bottom line</h3>",
+      "<p>One company, nine services, every number on one page. For anything around the house - planned or urgent - start at <a href='https://www.easytofix.homes'>easytofix.homes</a> or call the service line above.</p>"
+    ] },
   { slug:"how-much-does-a-plumber-cost-2026",
     title:"How Much Does a Plumber Cost in 2026? A Homeowner's Guide",
     category:"Plumbing", service:"plumbing", minutes:6, date:"October 2026",
@@ -2862,12 +2893,12 @@ route();
   var PROS={
     plumbing:{name:'Plumbing',phone:'(844) 578-1727',href:'#/miami/plumbing'},
     electrical:{name:'Electrical',phone:'(866) 687-4517',href:'#/miami/electrical'},
-    'garage doors':{name:'Garage Doors',phone:'(831) 293-1196',href:'#/miami/garage-doors'},
-    roofing:{name:'Roofing',phone:'(844) 211-0179',href:'#/miami/roofing'},
+    'garage doors':{name:'Garage Doors',phone:'(386) 296-6181',href:'#/miami/garage-doors'},
+    roofing:{name:'Roofing',phone:'(833) 461-1023',href:'#/miami/roofing'},
     appliances:{name:'Appliance Repair',phone:'(323) 831-1502',href:'#/miami/appliances'},
     hvac:{name:'HVAC',phone:'(858) 955-0579',href:'#/miami/hvac'},
     painting:{name:'Painting',phone:'(321) 478-0719',href:'#/miami/painting'},
-    handyman:{name:'Handyman',phone:'(831) 293-1196',href:'#/miami/handyman'},
+    handyman:{name:'Handyman',phone:'(386) 296-6181',href:'#/miami/handyman'},
     emergency:{name:'24/7 Emergency',phone:'(386) 296-6181',href:'#/miami/emergency'}
   };
   function proAnswer(p){
@@ -2877,7 +2908,7 @@ route();
     var q=' '+raw.toLowerCase()+' ';
     function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])>-1)return true}return false}
     if(has('water heater')) return 'A failing water heater usually warns you first — rumbling, rusty water, puddles at the base. Read <a href="#/blog/signs-your-water-heater-is-about-to-fail">7 Signs Your Water Heater Is About to Fail</a>, or call a plumbing pro now: <a href="tel:+18445781727">(844) 578-1727</a>.';
-    if(has('roof leak','new roof','roof repair','replace my roof','roof replacement')) return 'One leak does not always mean a new roof — our guide walks you through the decision: <a href="#/blog/new-roof-vs-roof-repair-how-to-decide">New Roof vs Roof Repair</a>. The roofing pros listed here focus on new installations and full replacements — call <a href="tel:+18442110179">(844) 211-0179</a> for a free written quote.';
+    if(has('roof leak','new roof','roof repair','replace my roof','roof replacement')) return 'One leak does not always mean a new roof — our guide walks you through the decision: <a href="#/blog/new-roof-vs-roof-repair-how-to-decide">New Roof vs Roof Repair</a>. The roofing pros listed here focus on new installations and full replacements — call <a href="tel:+18334611023">(833) 461-1023</a> for a free written quote.';
     if(has('how much','plumber cost','price of','cost of a plumber')) return 'There is no single price — it depends on the job. This guide explains exactly what you are paying for: <a href="#/blog/how-much-does-a-plumber-cost-2026">How Much Does a Plumber Cost in 2026?</a> For a real quote on your job, call <a href="tel:+18445781727">(844) 578-1727</a>.';
     if(has('plumb')) return proAnswer(PROS.plumbing);
     if(has('electric')) return proAnswer(PROS.electrical);
