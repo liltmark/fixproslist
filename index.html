@@ -637,20 +637,11 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <h2>Advertised Pros</h2>
-          <p>Businesses that invest in being found first. Sponsored listings are always labeled.</p>
+          <h2>Find a Local Pro</h2>
+          <p>All listings live on the Browse page — advertised pros first, then every published listing. Pick your service and city, and call the pro directly.</p>
         </div>
-        <a class="more" href="#/browse">Browse all pros →</a>
+        <a class="more" href="#/browse">See all listings →</a>
       </div>
-      <div class="cards" id="home-advertised"></div>
-
-      <div class="sec-head" style="margin-top:48px">
-        <div>
-          <h2>Latest Listings</h2>
-          <p>The newest free Published listings — separate from the Sponsored pros above.</p>
-        </div>
-      </div>
-      <div class="cards" id="home-latest"></div>
     </div>
   </section>
 
@@ -1574,19 +1565,7 @@ function serviceOptions(includeAll){
   return h + SERVICES.map(function(s){ return '<option value="' + s.slug + '">' + esc(s.name) + '</option>'; }).join("");
 }
 function renderHome(){
-  var ads = LISTINGS.filter(function(l){ return l.tier==="advertised"; });
-  /* Latest = most recently published FREE listings only — never a repeat of the Sponsored cards above. */
-  var latest = LISTINGS.filter(function(l){ return l.tier!=="advertised"; }).slice().reverse();
-  document.getElementById("home-advertised").innerHTML = (function(){
-    if (!ads.length){ return emptyHTML("No advertised pros yet."); }
-    var byBiz = {}, order = [];
-    ads.forEach(function(l){ if (!byBiz[l.business]){ byBiz[l.business] = []; order.push(l.business); } byBiz[l.business].push(l); });
-    return order.map(function(b){ var g = byBiz[b]; return g.length === 1 ? cardHTML(g[0]) : combinedCardHTML(g); }).join("");
-  })();
-  document.getElementById("home-latest").innerHTML = latest.length ? latest.map(cardHTML).join("") :
-    '<div class="empty"><h3>No free Published listings yet — yours could be the first</h3>' +
-    '<p>The directory just opened. Every business above is a paid Advertised placement; this space is reserved for free Published listings, newest first.</p>' +
-    '<a class="btn btn-accent" href="#/add-your-business">Add Your Business — Free</a></div>';
+  /* Listings live on the Browse page only — the home page is showcase only. */
 }
 
 /* ---------------- Browse ---------------- */
