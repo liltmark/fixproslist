@@ -281,6 +281,10 @@ def build_pages(listings, repo_root):
 
         if re.sub(r"\D", "", lst.get("phone") or "") in ("8312931196", "18312931196"):
             lst["phone"] = "(386) 296-6181"
+        # Wrong roofing line guard (2026-12-11): records carrying
+        # (844) 211-0179 ring the correct roofing line instead.
+        if re.sub(r"\D", "", lst.get("phone") or "") in ("8442110179", "18442110179"):
+            lst["phone"] = "(833) 461-1023"
         desc = re.sub(r"\s+", " ", lst.get("description") or "").strip()
         snippet = truncate_words(desc, 105)
         meta = "%s Call %s — %s in %s, %s via FixProsList." % (
@@ -299,6 +303,9 @@ def build_pages(listings, repo_root):
         # (831) 293-1196; the current general line is (386) 296-6181.
         if re.sub(r"\D", "", phone) in ("8312931196", "18312931196"):
             phone = "(386) 296-6181"
+            lst["phone"] = phone
+        if re.sub(r"\D", "", phone) in ("8442110179", "18442110179"):
+            phone = "(833) 461-1023"
             lst["phone"] = phone
         if phone:
             call_button = '  <a class="cta" href="tel:%s">📞 Call %s — %s</a>' % (
