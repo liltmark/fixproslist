@@ -33,11 +33,16 @@ def collect_urls():
     for slug in ("bathroom-remodel-quotes", "replacement-windows-quotes"):
         if os.path.isfile(os.path.join(ROOT, slug, "index.html")):
             urls.append(f"{SITE}/{slug}/")
-    miami = os.path.join(ROOT, "miami")
-    if os.path.isdir(miami):
-        for d in sorted(os.listdir(miami)):
-            if os.path.isfile(os.path.join(miami, d, "index.html")):
-                urls.append(f"{SITE}/miami/{d}/")
+    # Real city/service landing pages: /<city>/<service>/ (Miami pages
+    # plus Stage 2 pages from tools/generate-city-pages.py, built only
+    # where >=3 actual listings exist).
+    for city in sorted(os.listdir(ROOT)):
+        city_dir = os.path.join(ROOT, city)
+        if city in ("blog", "listing", "tools", "assets") or not os.path.isdir(city_dir):
+            continue
+        for d in sorted(os.listdir(city_dir)):
+            if os.path.isfile(os.path.join(city_dir, d, "index.html")):
+                urls.append(f"{SITE}/{city}/{d}/")
     blog = os.path.join(ROOT, "blog")
     if os.path.isfile(os.path.join(blog, "index.html")):
         urls.append(SITE + "/blog/")
