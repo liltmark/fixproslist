@@ -35,7 +35,26 @@
   .steps li{ margin-bottom:12px; padding-left:6px; }
   .steps b{ color:var(--blue); }
 </style>
-<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-TH73MX1N8C");</script></head>
+<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-TH73MX1N8C");</script><!-- FixProsList conversion events (SEO Stage 1, 2026-12-11) -->
+<script>
+(function(){
+  if (window.__fplEvents) return; window.__fplEvents = true;
+  function track(name, params){ if (typeof gtag === 'function') gtag('event', name, params || {}); }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      track('call_click', {phone_number: href.replace('tel:',''), page_path: location.pathname,
+        link_text: (a.textContent || '').trim().slice(0, 80)});
+    } else if (href.indexOf('clickcircle-trk.com') !== -1) {
+      track('quote_cta_click', {page_path: location.pathname, link_url: href});
+    }
+  }, true);
+  window.fplTrack = track;
+})();
+</script>
+</head>
 <body>
 <div class="wrap">
   <div class="brand">

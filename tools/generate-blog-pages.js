@@ -122,6 +122,8 @@ function isoMonth(dateStr) {
   return mm ? m[2] + "-" + mm : null;
 }
 
+const GA4_SNIPPET = "<!-- Google Analytics -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C\"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\"js\",new Date());gtag(\"config\",\"G-TH73MX1N8C\");</script>\n";
+const EVENTS_SNIPPET = "<!-- FixProsList conversion events (SEO Stage 1, 2026-12-11) -->\n<script>\n(function(){\n  if (window.__fplEvents) return; window.__fplEvents = true;\n  function track(name, params){ if (typeof gtag === 'function') gtag('event', name, params || {}); }\n  document.addEventListener('click', function(e){\n    var a = e.target && e.target.closest ? e.target.closest('a') : null;\n    if (!a) return;\n    var href = a.getAttribute('href') || '';\n    if (href.indexOf('tel:') === 0) {\n      track('call_click', {phone_number: href.replace('tel:',''), page_path: location.pathname,\n        link_text: (a.textContent || '').trim().slice(0, 80)});\n    } else if (href.indexOf('clickcircle-trk.com') !== -1) {\n      track('quote_cta_click', {page_path: location.pathname, link_url: href});\n    }\n  }, true);\n  window.fplTrack = track;\n})();\n</script>\n";
 function headFor(title, desc, canonical, image, jsonLd) {
   return "<head>\n" +
     '<meta charset="utf-8" />\n' +
@@ -145,7 +147,15 @@ function headFor(title, desc, canonical, image, jsonLd) {
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />\n' +
     (jsonLd ? '<script type="application/ld+json">\n' + jsonLd + "\n</script>\n" : "") +
-    styleBlock + "\n</head>";
+    styleBlock + "\n" + GA4_SNIPPET + EVENTS_SNIPPET + "</head>";
+}
+
+
+function breadcrumbLd(name, url) {
+  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }];
+  if (url !== SITE + "/blog/") items.push({ "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog/" });
+  items.push({ "@type": "ListItem", position: items.length + 1, name: name, item: url });
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
 }
 
 function articlePage(a) {
@@ -167,7 +177,16 @@ function articlePage(a) {
   const dm = isoMonth(a.date);
   if (dm) ld.datePublished = dm;
 
-  const others = ARTICLES.filter((x) => x.slug !== a.slug);
+  // Related guides only (Stage 1 shell slimming): same category/service first,
+  // then most recent others, max 8 — was all 174 article cards per post.
+  const related = ARTICLES.filter((x) => x.slug !== a.slug &&
+    (x.category === a.category || x.service === a.service)).slice(0, 8);
+  if (related.length < 8) {
+    for (const x of ARTICLES) {
+      if (related.length >= 8) break;
+      if (x.slug !== a.slug && related.indexOf(x) === -1) related.push(x);
+    }
+  }
   const body =
     '<div class="wrap">\n' +
     '<div class="crumbs"><a href="/">Home</a> › <a href="/blog/">Blog</a> › ' + esc(a.title) + "</div>" +
@@ -184,12 +203,12 @@ function articlePage(a) {
         '<a class="seelink" href="/#/browse">Browse all pros →</a>' +
       "</div></div>" +
     "</article>" +
-    '<section class="block" style="padding-top:34px"><div class="sec-head"><div><h2>More from the blog</h2></div>' +
+    '<section class="block" style="padding-top:34px"><div class="sec-head"><div><h2>Related guides</h2></div>' +
     '<a class="more" href="/blog/">All guides →</a></div>' +
-    '<div class="blog-grid">' + others.map(postCard).join("") + "</div></section>\n</div>";
+    '<div class="blog-grid">' + related.map(postCard).join("") + "</div></section>\n</div>";
 
   return "<!doctype html>\n<html lang=\"en\">\n" +
-    headFor(a.title + " | " + BRAND + " Blog", a.excerpt, canonical, image, JSON.stringify(ld, null, 2)) +
+    headFor(a.title + " | " + BRAND + " Blog", a.excerpt, canonical, image, JSON.stringify([ld, breadcrumbLd(a.title, canonical)], null, 2)) +
     "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n</body>\n</html>\n";
 }
 
@@ -204,7 +223,7 @@ function blogIndexPage() {
     ARTICLES.map(postCard).join("") +
     "</div></section>\n</div>";
   return "<!doctype html>\n<html lang=\"en\">\n" +
-    headFor("Blog — Homeowner Guides | " + BRAND, desc, canonical, null, null) +
+    headFor("Blog — Homeowner Guides | " + BRAND, desc, canonical, null, JSON.stringify(breadcrumbLd("Blog", canonical), null, 2)) +
     "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n</body>\n</html>\n";
 }
 

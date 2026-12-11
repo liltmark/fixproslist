@@ -155,6 +155,8 @@ function groupHTML(title, items, emptyCtx) {
   return h + '<div class="cards">' + items.map(cardHTML).join("") + "</div>";
 }
 
+const GA4_SNIPPET = "<!-- Google Analytics -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C\"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\"js\",new Date());gtag(\"config\",\"G-TH73MX1N8C\");</script>\n";
+const EVENTS_SNIPPET = "<!-- FixProsList conversion events (SEO Stage 1, 2026-12-11) -->\n<script>\n(function(){\n  if (window.__fplEvents) return; window.__fplEvents = true;\n  function track(name, params){ if (typeof gtag === 'function') gtag('event', name, params || {}); }\n  document.addEventListener('click', function(e){\n    var a = e.target && e.target.closest ? e.target.closest('a') : null;\n    if (!a) return;\n    var href = a.getAttribute('href') || '';\n    if (href.indexOf('tel:') === 0) {\n      track('call_click', {phone_number: href.replace('tel:',''), page_path: location.pathname,\n        link_text: (a.textContent || '').trim().slice(0, 80)});\n    } else if (href.indexOf('clickcircle-trk.com') !== -1) {\n      track('quote_cta_click', {page_path: location.pathname, link_url: href});\n    }\n  }, true);\n  window.fplTrack = track;\n})();\n</script>\n";
 function headFor(title, desc, canonical, jsonLd) {
   return "<head>\n" +
     '<meta charset="utf-8" />\n' +
@@ -176,7 +178,7 @@ function headFor(title, desc, canonical, jsonLd) {
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />\n' +
     (jsonLd ? '<script type="application/ld+json">\n' + jsonLd + "\n</script>\n" : "") +
-    styleBlock + "\n</head>";
+    styleBlock + "\n" + GA4_SNIPPET + EVENTS_SNIPPET + "</head>";
 }
 
 function servicePage(s) {
@@ -227,6 +229,13 @@ function servicePage(s) {
     });
   }
   ldGraph.push(svcLd);
+  ldGraph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: s.plural + " in Miami, FL", item: canonical },
+    ],
+  });
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": ldGraph }, null, 2);
 
   const others = SERVICES.filter((x) => x.slug !== s.slug).map((x) =>

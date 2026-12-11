@@ -110,6 +110,28 @@ PAGE_TEMPLATE = """<!doctype html>
   footer.site {{ background:#123a66; color:#c6d4e4; padding:22px 20px; text-align:center; font-size:14px; }}
   footer.site a {{ color:#ffb287; }}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-TH73MX1N8C");</script>
+<!-- FixProsList conversion events (SEO Stage 1, 2026-12-11) -->
+<script>
+(function(){{
+  if (window.__fplEvents) return; window.__fplEvents = true;
+  function track(name, params){{ if (typeof gtag === 'function') gtag('event', name, params || {{}}); }}
+  document.addEventListener('click', function(e){{
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {{
+      track('call_click', {{phone_number: href.replace('tel:',''), page_path: location.pathname,
+        link_text: (a.textContent || '').trim().slice(0, 80)}});
+    }} else if (href.indexOf('clickcircle-trk.com') !== -1) {{
+      track('quote_cta_click', {{page_path: location.pathname, link_url: href}});
+    }}
+  }}, true);
+  window.fplTrack = track;
+}})();
+</script>
 </head>
 <body>
 <header class="site"><a class="brand" href="{site}/">Fix<span>Pros</span>List</a></header>
@@ -119,6 +141,7 @@ PAGE_TEMPLATE = """<!doctype html>
   <p class="bizname">{business_name}</p>
   <p class="meta">{service_label} &middot; {city}, {state}</p>
 {call_button}
+  <p class="call-note" style="font-size:13px;color:#6b7280;margin:-12px 0 18px">Calls may be routed through FixProsList partner lines.</p>
   <div class="desc">
 {description_html}
   </div>
@@ -256,6 +279,8 @@ def build_pages(listings, repo_root):
                 title = title.replace(" | FixProsList", " (%s) | FixProsList" % lst["id"][:8])
         used_titles.add(title)
 
+        if re.sub(r"\D", "", lst.get("phone") or "") in ("8312931196", "18312931196"):
+            lst["phone"] = "(386) 296-6181"
         desc = re.sub(r"\s+", " ", lst.get("description") or "").strip()
         snippet = truncate_words(desc, 105)
         meta = "%s Call %s — %s in %s, %s via FixProsList." % (
@@ -270,6 +295,11 @@ def build_pages(listings, repo_root):
         h1 = (lst.get("title") or "").strip() or "%s in %s, %s — %s" % (service, city, state, name)
 
         phone = (lst.get("phone") or "").strip()
+        # Retired general number guard (Stage 1): old records still carry
+        # (831) 293-1196; the current general line is (386) 296-6181.
+        if re.sub(r"\D", "", phone) in ("8312931196", "18312931196"):
+            phone = "(386) 296-6181"
+            lst["phone"] = phone
         if phone:
             call_button = '  <a class="cta" href="tel:%s">📞 Call %s — %s</a>' % (
                 tel_href(phone),
@@ -332,7 +362,16 @@ def build_pages(listings, repo_root):
             ld["telephone"] = phone
         if website:
             ld["sameAs"] = [website]
-        json_ld = json.dumps(ld, indent=2, ensure_ascii=False)
+        breadcrumb = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2,
+                 "name": "%s in %s, %s" % (service, city, state), "item": lst["_url"]},
+            ],
+        }
+        json_ld = json.dumps([ld, breadcrumb], indent=2, ensure_ascii=False)
 
         page = PAGE_TEMPLATE.format(
             site=SITE,

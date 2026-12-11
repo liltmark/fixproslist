@@ -19,21 +19,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Centurion Roofing",
-  "description": "Centurion Roofing is a local roofing company serving Miami and nearby areas in South Florida. Call through FixProsList for service, repairs and estimates.",
-  "url": "https://fixproslist.com/listing/centurion-roofing-miami.html",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Miami",
-    "addressRegion": "FL",
-    "addressCountry": "US"
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Centurion Roofing",
+    "description": "Centurion Roofing is a local roofing company serving Miami and nearby areas in South Florida. Call through FixProsList for service, repairs and estimates.",
+    "url": "https://fixproslist.com/listing/centurion-roofing-miami.html",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Miami",
+      "addressRegion": "FL",
+      "addressCountry": "US"
+    },
+    "areaServed": "Miami, FL",
+    "telephone": "(844) 211-0179"
   },
-  "areaServed": "Miami, FL",
-  "telephone": "(844) 211-0179"
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://fixproslist.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Roofing in Miami, FL",
+        "item": "https://fixproslist.com/listing/centurion-roofing-miami.html"
+      }
+    ]
+  }
+]
 </script>
 <style>
   * { box-sizing: border-box; }
@@ -62,6 +82,28 @@
   footer.site { background:#123a66; color:#c6d4e4; padding:22px 20px; text-align:center; font-size:14px; }
   footer.site a { color:#ffb287; }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-TH73MX1N8C");</script>
+<!-- FixProsList conversion events (SEO Stage 1, 2026-12-11) -->
+<script>
+(function(){
+  if (window.__fplEvents) return; window.__fplEvents = true;
+  function track(name, params){ if (typeof gtag === 'function') gtag('event', name, params || {}); }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      track('call_click', {phone_number: href.replace('tel:',''), page_path: location.pathname,
+        link_text: (a.textContent || '').trim().slice(0, 80)});
+    } else if (href.indexOf('clickcircle-trk.com') !== -1) {
+      track('quote_cta_click', {page_path: location.pathname, link_url: href});
+    }
+  }, true);
+  window.fplTrack = track;
+})();
+</script>
 </head>
 <body>
 <header class="site"><a class="brand" href="https://fixproslist.com/">Fix<span>Pros</span>List</a></header>
@@ -71,6 +113,7 @@
   <p class="bizname">Centurion Roofing</p>
   <p class="meta">Roofing &middot; Miami, FL</p>
   <a class="cta" href="tel:+18442110179">📞 Call Centurion Roofing — (844) 211-0179</a>
+  <p class="call-note" style="font-size:13px;color:#6b7280;margin:-12px 0 18px">Calls may be routed through FixProsList partner lines.</p>
   <div class="desc">
     <p>Centurion Roofing is a local roofing company serving Miami and nearby areas in South Florida. Call through FixProsList for service, repairs and estimates.</p>
   </div>
