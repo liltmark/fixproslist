@@ -99,7 +99,8 @@ function rwContent(s) {
 // In header/footer chrome: same idea, plus relative .html pages -> root-absolute.
 function rwChrome(s) {
   return rwContent(s).replace(/href="partner\.html"/g, 'href="/partner.html"')
-    .replace(/href="partner-rules\.html"/g, 'href="/partner-rules.html"');
+    .replace(/href="partner-rules\.html"/g, 'href="/partner-rules.html"')
+    .replace(/href="partner-system\.html"/g, 'href="/partner-system.html"');
 }
 const header = rwChrome(headerBlock);
 const footer = rwChrome(footerBlock);
@@ -158,6 +159,28 @@ function breadcrumbLd(name, url) {
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items };
 }
 
+
+// Contextual free-tool links for relevant articles (change-control
+// 2026-12-11): bathroom/shower guides -> bathroom quotes, window
+// replacement guides -> windows quotes, contractor/hiring/quotes/remodel
+// guides -> both quote tools, review guides -> leave-a-review. Other
+// articles rely on the footer tool links only (no irrelevant repetition).
+function toolLinksFor(a) {
+  const links = [];
+  if (/bathroom|walk-in-shower/.test(a.slug))
+    links.push('<a class="seelink" href="/bathroom-remodel-quotes/">Get free bathroom remodel quotes →</a>');
+  if (a.slug.indexOf("window-replacement") !== -1)
+    links.push('<a class="seelink" href="/replacement-windows-quotes/">Get free replacement windows quotes →</a>');
+  if (!links.length && /contractor|hiring|quotes|remodel/.test(a.slug)) {
+    links.push('<a class="seelink" href="/bathroom-remodel-quotes/">Free bathroom remodel quotes →</a>');
+    links.push('<a class="seelink" href="/replacement-windows-quotes/">Free replacement windows quotes →</a>');
+  }
+  if (a.slug.indexOf("reviews") !== -1)
+    links.push('<a class="seelink" href="/leave-a-review/">Leave a review for a pro you hired →</a>');
+  if (!links.length) return "";
+  return '<p style="margin:0 0 14px">Free tools for this job: ' + links.join(" &nbsp; ") + "</p>";
+}
+
 function articlePage(a) {
   const s = svc(a.service) || { name: a.category, plural: a.category, slug: a.service };
   let pro = null;
@@ -197,6 +220,7 @@ function articlePage(a) {
       '<div class="article-body">' + rwContent(a.body.join("")) + "</div>" +
       '<div class="cta-box"><h3>Need a ' + esc(String(s.name).toLowerCase()) + " pro?</h3>" +
       "<p>Reading only gets you so far. Talk to a reviewed local pro, get a written quote, and pay the business directly — this platform never takes advance payments.</p>" +
+      toolLinksFor(a) +
       '<div class="acts">' +
         (pro ? '<a class="callbtn" href="' + telHref(pro.phone) + '">' + PHONE_SVG + " Call " + esc(pro.phone) + "</a>" : "") +
         '<a class="seelink" href="/#/miami/' + s.slug + '">See ' + esc(s.plural) + " in Miami, FL →</a>" +

@@ -113,7 +113,8 @@ function rwLinks(s) {
 }
 function rwChrome(s) {
   return rwLinks(s).replace(/href="partner\.html"/g, 'href="/partner.html"')
-    .replace(/href="partner-rules\.html"/g, 'href="/partner-rules.html"');
+    .replace(/href="partner-rules\.html"/g, 'href="/partner-rules.html"')
+    .replace(/href="partner-system\.html"/g, 'href="/partner-system.html"');
 }
 const header = rwChrome(headerBlock);
 const footer = rwChrome(footerBlock);
@@ -253,6 +254,7 @@ function servicePage(s) {
       '<div class="cta-band" style="margin-top:36px"><div><h2>Do ' + esc(s.name.toLowerCase()) + " work in Miami?</h2>" +
       "<p>This page is where Miami homeowners look first. A Published listing is free — an Advertised listing puts you above everyone else here.</p></div>" +
       '<a class="btn btn-accent" href="/#/add-your-business">List Your Business Free</a></div>' +
+      '<h3 style="margin:34px 0 10px;font-family:Archivo">Free homeowner tools</h3><p>Planning a bigger project? Get <a href="/bathroom-remodel-quotes/">free bathroom remodel quotes</a> or <a href="/replacement-windows-quotes/">free replacement windows quotes</a> from local pros — short form, no commitment. Hired a pro already? <a href="/leave-a-review/">Leave a review</a>. Own a listed business? <a href="/claim-your-listing/">Claim your listing</a> free. See <a href="/tools/">all free FixProsList tools</a>.</p>' +
       '<h3 style="margin:34px 0 10px;font-family:Archivo">Other services in Miami, FL</h3>' +
       '<ul style="columns:2;max-width:640px;line-height:2;padding-left:18px">' + others + "</ul>" +
     "</section>\n</div>";

@@ -31,7 +31,7 @@ ROOT_PAGES = ["privacy.html", "terms.html", "partner-rules.html",
 def collect_urls():
     urls = [SITE + "/"]
     for slug in ("bathroom-remodel-quotes", "replacement-windows-quotes",
-                 "leave-a-review", "claim-your-listing"):
+                 "leave-a-review", "claim-your-listing", "tools"):
         if os.path.isfile(os.path.join(ROOT, slug, "index.html")):
             urls.append(f"{SITE}/{slug}/")
     # Real city/service landing pages: /<city>/<service>/ (Miami pages

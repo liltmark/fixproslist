@@ -36,6 +36,7 @@ import os
 import re
 import sys
 import urllib.request
+from urllib.parse import quote_plus
 from datetime import date
 
 SUPABASE_URL = "https://xmfyeqeenadntdpszihx.supabase.co"
@@ -156,8 +157,14 @@ PAGE_TEMPLATE = """<!doctype html>
   </div>
 {related_html}
   <p><a href="{site}/">Browse more local pros on FixProsList &rarr;</a></p>
+  <div class="card">
+    <h2>Reviews &amp; ownership</h2>
+    <p>Worked with {business_name}? <a href="{review_href}">Leave a review</a> — reviews are verified against real jobs before they are published.</p>
+    <p>Own this business? <a href="{claim_href}">Claim this listing</a> to keep your details accurate. Ownership is checked before any badge is shown.</p>
+    <p>See <a href="{site}/tools/">all free FixProsList tools</a> for homeowners and pros.</p>
+  </div>
 </main>
-<footer class="site">&copy; FixProsList &middot; <a href="{site}/">fixproslist.com</a> &middot; Find local home-service pros and call them directly.</footer>
+<footer class="site">&copy; FixProsList &middot; <a href="{site}/">fixproslist.com</a> &middot; Find local home-service pros and call them directly. &middot; <a href="{site}/tools/">Free tools</a> &middot; <a href="{site}/bathroom-remodel-quotes/">Bathroom remodel quotes</a> &middot; <a href="{site}/replacement-windows-quotes/">Replacement windows quotes</a> &middot; <a href="{site}/leave-a-review/">Leave a review</a> &middot; <a href="{site}/claim-your-listing/">Claim your listing</a></footer>
 </body>
 </html>
 """
@@ -380,7 +387,10 @@ def build_pages(listings, repo_root):
         }
         json_ld = json.dumps([ld, breadcrumb], indent=2, ensure_ascii=False)
 
+        _q = "?listing=%s&business=%s" % (quote_plus(lst["_url"]), quote_plus(name))
         page = PAGE_TEMPLATE.format(
+            review_href=SITE + "/leave-a-review/" + _q,
+            claim_href=SITE + "/claim-your-listing/" + _q,
             site=SITE,
             title=html.escape(title, quote=True),
             meta_desc=html.escape(meta, quote=True),

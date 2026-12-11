@@ -205,9 +205,11 @@ def build_page(city, service, pros, all_pages):
 {cards}
   <h2>Before you hire</h2>
   <p>Ask each pro for a written quote for the same scope of work, check that they are licensed and insured for the job, and confirm who is responsible for permits. Our <a href="{SITE}/blog/">homeowner guides</a> cover what common jobs involve and what drives the price.</p>
-{related_html}  <p><a href="{SITE}/#/browse">Browse all local pros on FixProsList &rarr;</a></p>
+{related_html}  <h2>Free homeowner tools</h2>
+  <p>Planning a bigger project? Get <a href="{SITE}/bathroom-remodel-quotes/">free bathroom remodel quotes</a> or <a href="{SITE}/replacement-windows-quotes/">free replacement windows quotes</a> from local pros — short form, no commitment. Hired a pro already? <a href="{SITE}/leave-a-review/">Leave a review</a>. Own a listed business? <a href="{SITE}/claim-your-listing/">Claim your listing</a> free. See <a href="{SITE}/tools/">all free FixProsList tools</a>.</p>
+  <p><a href="{SITE}/#/browse">Browse all local pros on FixProsList &rarr;</a></p>
 </main>
-<footer class="site">&copy; FixProsList &middot; <a href="{SITE}/">fixproslist.com</a> &middot; Find local home-service pros and call them directly.</footer>
+<footer class="site">&copy; FixProsList &middot; <a href="{SITE}/">fixproslist.com</a> &middot; Find local home-service pros and call them directly. &middot; <a href="{SITE}/tools/">Free tools</a> &middot; <a href="{SITE}/bathroom-remodel-quotes/">Bathroom remodel quotes</a> &middot; <a href="{SITE}/replacement-windows-quotes/">Replacement windows quotes</a> &middot; <a href="{SITE}/leave-a-review/">Leave a review</a> &middot; <a href="{SITE}/claim-your-listing/">Claim your listing</a></footer>
 </body>
 </html>
 """
