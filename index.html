@@ -65,6 +65,7 @@ header.site{position:sticky;top:0;z-index:50;background:var(--surface);border-bo
 nav.main{display:flex;gap:4px;margin-left:auto;align-items:center}
 nav.main a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.94rem;padding:8px 11px;border-radius:8px}
 nav.main a:hover{background:var(--surface2)}
+nav.main a.btn{color:#fff}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;font-size:.98rem;transition:transform .06s ease, background .15s ease}
 .btn:active{transform:translateY(1px)}
 .btn-accent{background:var(--accent);color:var(--accent-ink)}
@@ -520,7 +521,6 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
       <a href="#/browse">Find a Pro</a>
       <a href="#/blog">Blog</a>
       <a href="/tools/">Free Tools</a>
-      <a href="#/listing-pool">Listing Pool</a>
       <a href="#/advertise">Advertise</a>
       <a href="#/post-a-job">Post a Job</a>
       <a href="#/about">About</a>
@@ -532,8 +532,6 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
         <a href="partner.html" id="hdr-dash">My Dashboard</a>
         <a href="#" id="hdr-logout">Log Out</a>
       </span>
-      <a href="#join-earn">Join &amp; Earn</a>
-      <a href="https://studio.fixproslist.com" target="_blank" rel="noopener">Member Login</a>
       <a class="btn btn-accent btn-sm" href="#/add-your-business">List Your Business — Free</a>
     </nav>
   </div>
@@ -583,6 +581,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
     <h3>Company</h3>
     <a href="#/blog">Blog</a>
     <a href="#/about">About</a>
+    <a href="/contact.html">Contact</a>
     <a href="#/privacy">Privacy Policy</a>
     <a href="#/terms">Terms</a>
   </nav>
@@ -614,7 +613,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
   <div class="hero">
     <div class="wrap hero-in">
       <h1>Home Services Directory — Find a Local Pro You Can Actually Reach</h1>
-      <p class="lede">FixProsList is a home-services directory connecting homeowners with local pros across eight trades — plumbing, electrical, HVAC, roofing, garage doors, appliances, painting and 24/7 emergency help. Every listing is reviewed before it goes live, and homeowners call pros directly — no middleman fees. Businesses list free.</p>
+      <p class="lede">FixProsList is a home-services directory connecting homeowners with local pros across eight trades — plumbing, electrical, HVAC, roofing, garage doors, appliances, painting and 24/7 emergency help. Every listing is reviewed before it goes live, and homeowners call the number shown on each listing. Some numbers are tracked partner lines, labeled on the listing, so calls can be routed and recorded. Businesses list free.</p>
       <form class="searchbar" id="hero-search">
         <select id="hs-service" aria-label="Choose a service"></select>
         <input id="hs-city" type="text" placeholder="City or ZIP — try “Miami”" aria-label="City or ZIP" />
@@ -623,7 +622,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
       <div class="hero-points">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="#ffb287" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Every listing reviewed before it goes live</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="#ffb287" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Free to list your business</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="#ffb287" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Call pros directly — no middleman fees</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#ffb287" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Tracked partner lines are labeled on listings</span>
       </div>
     </div>
   </div>
@@ -698,7 +697,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Search</h3><p>Choose your service and city. See advertised pros first, then every published listing.</p></div>
         <div class="step"><div class="num">2</div><h3>Compare</h3><p>Check services, service areas and hours. Every listing is reviewed by a person before it appears here.</p></div>
-        <div class="step"><div class="num">3</div><h3>Call</h3><p>Tap Call Now and talk to the pro directly. You deal with the business itself — we never take advance payments.</p></div>
+        <div class="step"><div class="num">3</div><h3>Call</h3><p>Tap Call Now to reach the pro. Some numbers are tracked partner lines (labeled on the listing) and calls may be recorded. We never take advance payments.</p></div>
       </div>
     </div>
   </section>
@@ -730,6 +729,13 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
         </label>
         <label>City
           <input id="bf-city" type="text" placeholder="e.g. Miami Beach" />
+        </label>
+        <label>Sort
+          <select id="bf-sort">
+            <option value="sponsored">Sponsored first</option>
+            <option value="name">Business name A–Z</option>
+            <option value="city">City A–Z</option>
+          </select>
         </label>
         <label style="flex:0 0 auto;justify-content:end">
           <button class="btn btn-navy" type="submit">Apply Filters</button>
@@ -1212,6 +1218,8 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
       <h2>Privacy Policy</h2>
       <p><b>What we collect.</b> Only what the forms on this site ask for: business details from owners who list, and contact details from customers who post a job.</p>
       <p><b>How we use it.</b> Business details are used to review and publish your listing. Job details and your phone number are shared only with pros who may be able to do the job, so they can contact you about it.</p>
+      <p><b>Call tracking.</b> Some phone numbers on listings are tracked partner lines. Calls to those numbers may be routed through our call partners and recorded for quality, billing and fraud checks. Listings using a tracked line say so.</p>
+      <p><b>Quote partners.</b> Our bathroom and window quote pages send you to a partner's form. Details you enter there go to that partner and to pros who may quote your job, under the partner's privacy policy.</p>
       <p><b>What we don’t do.</b> We don’t sell personal information, and we don’t ask for or take payments through this site.</p>
       <p><b>Removal and corrections.</b> Email <a href="mailto:info@fixproslist.com">info@fixproslist.com</a> to correct or remove your listing or job post.</p>
     </section>
@@ -1261,6 +1269,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
         <h4>Company</h4>
         <ul>
           <li><a href="#/about">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
           <li><a href="#/blog">Blog — Homeowner Guides</a></li>
           <li><a href="#/terms">Terms of Use</a></li>
           <li><a href="#/privacy">Privacy Policy</a></li>
@@ -1379,6 +1388,11 @@ function websiteHTML(l){
     return '<a class="webbtn" href="' + esc(l.website) + '" target="_blank" rel="sponsored nofollow noopener">' + WEB_SVG + ' Visit Website</a>';
   return '<a class="weblink" href="' + esc(l.website) + '" target="_blank" rel="nofollow noopener">Visit Website ↗</a>';
 }
+
+var TRACKED_LINES = {"8445781727":1,"8334611023":1,"3214780719":1,"8666874517":1,"8589550579":1,"3238311502":1,"3232188406":1,"3862966181":1};
+function isTracked(phone){ var d=String(phone||"").replace(/\D/g,""); if(d.length===11&&d.charAt(0)==="1")d=d.slice(1); return !!TRACKED_LINES[d]; }
+function trackedNote(phone){ return isTracked(phone) ? '<p style="font-size:.8rem;color:var(--ink2);margin:8px 0 0">Tracked partner line — calls may be routed and recorded for quality and billing.</p>' : ''; }
+function openBadge(hours){ return /24/.test(String(hours||"")) ? '<span class="badge badge-open">Open Now</span>' : ''; }
 function cardHTML(l){
   var s = svc(l.service);
   var badge = l.tier === "advertised"
@@ -1389,11 +1403,11 @@ function cardHTML(l){
     '<div><h3><a href="#/listing/' + l.id + '">' + esc(l.business) + '</a></h3>' +
     '<div class="svc">' + esc(s.name) + ' · ' + esc(l.city) + ', ' + esc(l.state) + '</div></div>' +
     '<div class="badges">' + badge + '</div></div>' +
-    '<div class="meta"><span>▸ ' + esc(l.area) + '</span><span>▸ ' + esc(l.hours) + '</span><span class="badge badge-open">Open Now</span></div>' +
+    '<div class="meta"><span>▸ ' + esc(l.area) + '</span><span>▸ ' + esc(l.hours) + '</span>' + openBadge(l.hours) + '</div>' +
     '<p class="about">' + esc(l.about.length > 190 ? l.about.slice(0,190).trim() + "…" : l.about) + '</p>' +
     '<div class="actions"><a class="callbtn" href="' + telHref(l.phone) + '">' + PHONE_SVG + ' Call ' + esc(l.phone) + '</a>' +
     websiteHTML(l) +
-    '<a class="viewbtn" href="#/listing/' + l.id + '">View Listing</a></div></article>';
+    '<a class="viewbtn" href="#/listing/' + l.id + '">View Listing</a></div>' + trackedNote(l.phone) + '</article>';
 }
 function combinedCardHTML(g){
   var first = g[0];
@@ -1406,7 +1420,7 @@ function combinedCardHTML(g){
     '<div><h3><a href="/blog/easytofix-homes-one-call-every-service/">' + esc(first.business) + '</a></h3>' +
     '<div class="svc">' + esc(names) + ' \u00b7 ' + esc(first.city) + ', ' + esc(first.state) + '</div></div>' +
     '<div class="badges"><span class="badge badge-sponsored">\u2605 Sponsored</span></div></div>' +
-    '<div class="meta"><span>\u25b8 ' + esc(first.area) + '</span><span>\u25b8 ' + esc(first.hours) + '</span><span class="badge badge-open">Open Now</span></div>' +
+    '<div class="meta"><span>\u25b8 ' + esc(first.area) + '</span><span>\u25b8 ' + esc(first.hours) + '</span>' + openBadge(first.hours) + '</div>' +
     '<p class="about">' + esc(about) + '</p>' +
     '<div class="actions"><a class="callbtn" href="' + telHref(call.phone) + '">' + PHONE_SVG + ' Call ' + esc(call.phone) + '</a>' +
     websiteHTML(first) +
@@ -1616,7 +1630,7 @@ function renderHome(){
 }
 
 /* ---------------- Browse ---------------- */
-var browseState = { service:"", city:"" };
+var browseState = { service:"", city:"", sort:"sponsored", limit:24 };
 function renderBrowse(){
   document.getElementById("bf-service").value = browseState.service;
   document.getElementById("bf-city").value = browseState.city;
@@ -1632,9 +1646,21 @@ function renderBrowse(){
   }
   var ads = LISTINGS.filter(function(l){ return l.tier==="advertised" && match(l); });
   var free = LISTINGS.filter(function(l){ return l.tier!=="advertised" && match(l); });
+  var sortSel = document.getElementById("bf-sort"); if (sortSel) sortSel.value = browseState.sort;
+  function byName(a,b){ return String(a.business).localeCompare(String(b.business)); }
+  function byCity(a,b){ return (String(a.city)+String(a.business)).localeCompare(String(b.city)+String(b.business)); }
+  if (browseState.sort === "name"){ ads.sort(byName); free.sort(byName); }
+  if (browseState.sort === "city"){ ads.sort(byCity); free.sort(byCity); }
   var root = document.getElementById("browse-results");
   var ctx = "No businesses match this search yet. If you run a home-service business here, your free listing could be the first one homeowners see.";
-  root.innerHTML = groupHTML("Advertised Pros — Sponsored", ads, ctx) + groupHTML("Published Listings — Free", free, ctx);
+  var total = ads.length + free.length;
+  var shownFree = free.slice(0, browseState.limit);
+  var html = '<p style="color:var(--ink2);margin:0 0 14px">' + total + ' listing' + (total===1?'':'s') + ' found' + (free.length > shownFree.length ? ' — showing first ' + (ads.length + shownFree.length) : '') + '.</p>';
+  html += groupHTML("Advertised Pros — Sponsored", ads, ctx) + groupHTML("Published Listings — Free", shownFree, ctx);
+  if (free.length > shownFree.length) html += '<p style="text-align:center;margin:22px 0"><button class="btn btn-navy" id="browse-more" type="button">Show more listings</button></p>';
+  root.innerHTML = html;
+  var more = document.getElementById("browse-more");
+  if (more) more.addEventListener("click", function(){ browseState.limit += 24; renderBrowse(); });
 }
 
 /* ---------------- Detail ---------------- */
@@ -1654,11 +1680,12 @@ function renderDetail(id){
       '<div class="svc" style="font-weight:700;color:var(--navy2)">' + esc(s.name) + ' · ' + esc(l.city) + ', ' + esc(l.state) + '</div>' +
       (l.title ? '<div style="font-weight:600;margin-top:6px">' + esc(l.title) + '</div>' : '') +
       '<div class="meta" style="color:var(--ink2);font-size:.92rem;margin-top:4px">' + esc(l.hours) + '</div></div>' +
-      '<div class="badges">' + (l.tier==="advertised" ? '<span class="badge badge-sponsored">★ Sponsored</span>' : '<span class="badge badge-free">Published</span>') + '<span class="badge badge-open">Open Now</span></div>' +
+      '<div class="badges">' + (l.tier==="advertised" ? '<span class="badge badge-sponsored">★ Sponsored</span>' : '<span class="badge badge-free">Published</span>') + openBadge(l.hours) + '</div>' +
     '</div></div>' +
     '<div class="detail-grid">' +
       '<div class="panel"><h3>About</h3><p style="color:var(--ink2);margin:0">' + esc(l.about) + '</p>' +
       '<h3 style="margin-top:22px">Services</h3><p style="margin:0"><span class="badge badge-free" style="font-size:.8rem;text-transform:none;letter-spacing:0;padding:6px 12px">' + esc(s.name) + '</span></p>' +
+      '<h3 style="margin-top:22px">Reviews &amp; credentials</h3><p style="color:var(--ink2);margin:0">No rating or reviews are published for this listing on FixProsList yet, so we show none rather than invent them. Ask the pro for their license and insurance details before hiring. Hired them already? <a href="/leave-a-review/">Leave a review</a>.</p>' +
       '<p style="margin-top:26px"><a class="report" href="mailto:info@fixproslist.com?subject=Report%20listing%3A%20' + encodeURIComponent(l.business + " (" + l.id + ")") + '">Report this listing</a></p></div>' +
       '<div class="panel"><h3>Contact this pro</h3><div class="big-call">' +
         '<a class="callbtn" href="' + telHref(l.phone) + '">' + PHONE_SVG + ' Call Now</a>' +
@@ -1668,7 +1695,7 @@ function renderDetail(id){
         '<div><dt>Hours</dt><dd>' + esc(l.hours) + '</dd></div>' +
         '<div><dt>Based in</dt><dd>' + esc(l.city) + ', ' + esc(l.state) + '</dd></div>' +
         (l.website ? '<div><dt>Website</dt><dd><a href="' + esc(l.website) + '" target="_blank" rel="' + (l.tier==="advertised" ? "sponsored nofollow" : "nofollow") + ' noopener">' + esc(l.website.replace(/^https?:\/\//,"")) + '</a></dd></div>' : '') + '</dl>' +
-        '<p style="font-size:.85rem;color:var(--ink2);margin:0">You’ll speak directly with the business. FixProsList never takes advance payments.</p>' +
+        '<p style="font-size:.85rem;color:var(--ink2);margin:0">' + (isTracked(l.phone) ? 'This is a tracked partner line — your call may be routed and recorded for quality and billing. ' : '') + 'FixProsList never takes advance payments.</p>' +
       '</div></div>' +
     '</div>' +
     /* One ad slot, free listings only — Advertised pages carry no ads. */
@@ -1752,7 +1779,7 @@ function renderLanding(citySlug, serviceSlug){
   root.innerHTML =
     '<div class="crumbs"><a href="#/">Home</a> › <a href="#/browse">Browse Pros</a> › ' + esc(s.plural) + ' in ' + esc(c.name) + ', ' + esc(c.state) + '</div>' +
     '<div class="page-head"><h2>' + esc(s.plural) + ' in ' + esc(c.name) + ', ' + esc(c.state) + '</h2>' +
-    '<p>Need ' + esc(s.name.toLowerCase()) + ' help in ' + esc(c.name) + '? Compare local pros below and call directly — no middleman, no advance payments. ' + esc(s.blurb) + '.</p></div>' +
+    '<p>Need ' + esc(s.name.toLowerCase()) + ' help in ' + esc(c.name) + '? Compare local pros below and call the number shown — some are tracked partner lines, labeled on the listing. No advance payments. ' + esc(s.blurb) + '.</p></div>' +
     '<section class="block" style="padding-top:24px">' +
       groupHTML("Advertised Pros — Sponsored", ads, ctx) +
       groupHTML("Published Listings — Free", free, ctx) +
@@ -2110,6 +2137,8 @@ document.getElementById("browse-filters").addEventListener("submit", function(e)
   e.preventDefault();
   browseState.service = document.getElementById("bf-service").value;
   browseState.city = document.getElementById("bf-city").value.trim();
+  browseState.sort = document.getElementById("bf-sort").value;
+  browseState.limit = 24;
   renderBrowse();
 });
 

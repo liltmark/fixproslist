@@ -139,7 +139,7 @@ function cardHTML(l) {
     '<div><h3><a href="/#/listing/' + l.id + '">' + esc(l.business) + "</a></h3>" +
     '<div class="svc">' + esc(s.name) + " · " + esc(l.city) + ", " + esc(l.state) + "</div></div>" +
     '<div class="badges">' + badge + "</div></div>" +
-    '<div class="meta"><span>▸ ' + esc(l.area) + "</span><span>▸ " + esc(l.hours) + '</span><span class="badge badge-open">Open Now</span></div>' +
+    '<div class="meta"><span>▸ ' + esc(l.area) + "</span><span>▸ " + esc(l.hours) + "</span>" + (/24/.test(l.hours||"") ? '<span class="badge badge-open">Open Now</span>' : "") + "</div>" +
     '<p class="about">' + esc(l.about) + "</p>" +
     '<div class="actions"><a class="callbtn" href="' + telHref(l.phone) + '">' + PHONE_SVG + " Call " + esc(l.phone) + "</a>" +
     websiteHTML(l) +
@@ -192,7 +192,7 @@ function servicePage(s) {
 
   const title = s.plural + " in Miami, FL | " + BRAND;
   const desc = "Need " + s.name.toLowerCase() + " help in Miami, FL? " + s.blurb +
-    ". Compare local pros and call directly — no middleman, no advance payments." +
+    ". Compare local pros and call the number shown — it is a tracked partner line, and calls may be recorded. No advance payments." +
     (pro ? " Call " + pro.business + " at " + pro.phone + " — " + pro.hours.toLowerCase() + "." : "");
 
   const ldGraph = [];
@@ -247,7 +247,7 @@ function servicePage(s) {
     '<div class="wrap">\n' +
     '<div class="crumbs"><a href="/">Home</a> › <a href="/#/browse">Browse Pros</a> › ' + esc(s.plural) + " in Miami, FL</div>" +
     '<div class="page-head"><h1>' + esc(s.plural) + " in Miami, FL</h1>" +
-    "<p>Need " + esc(s.name.toLowerCase()) + " help in Miami? Compare local pros below and call directly — no middleman, no advance payments. " + esc(s.blurb) + ".</p></div>" +
+    "<p>Need " + esc(s.name.toLowerCase()) + " help in Miami? Compare local pros below and call the number shown — it is a tracked partner line, and calls may be recorded. No advance payments. " + esc(s.blurb) + ".</p></div>" +
     '<section class="block" style="padding-top:24px">' +
       groupHTML("Advertised Pros — Sponsored", ads, ctx) +
       groupHTML("Published Listings — Free", free, ctx) +
