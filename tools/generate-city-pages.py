@@ -31,16 +31,30 @@ MIN_LISTINGS = 3
 # Service display name -> (url slug, phone display, tel)
 SERVICES = {
     "Plumbing": ("plumbing", "(844) 578-1727", "+18445781727"),
-    "Roofing": ("roofing", "(833) 461-1023", "+18334611023"),
+    "Roofing": ("roofing", "(844) 211-0179", "+18442110179"),
     "Painting": ("painting", "(321) 478-0719", "+13214780719"),
     "Electrical": ("electrical", "(866) 687-4517", "+18666874517"),
     "HVAC": ("hvac", "(858) 955-0579", "+18589550579"),
     "Appliance Repair": ("appliances", "(323) 831-1502", "+13238311502"),
     "Pest Control": ("pest-control", "(323) 218-8406", "+13232188406"),
-    "Garage Door": ("garage-doors", "(386) 296-6181", "+13862966181"),
+    "Garage Door": ("garage-doors", "(831) 293-1196", "+18312931196"),
     "Handyman": ("handyman", "(386) 296-6181", "+13862966181"),
-    "Flooring": ("flooring", "(386) 296-6181", "+13862966181"),
+    "Flooring": ("flooring", "(380) 333-0948", "+13803330948"),
 }
+
+# Additional service lines by state (owner numbers update 2026-12-15).
+SERVICE_LINES = {'appliances': [['Appliance Repair', 'California', '(323) 831-1502', 'Office']], 'biohazard': [['Biohazard Cleanup', 'California', '(831) 703-7953', 'Aqeel & Hammad (shared)']], 'dumpster': [['Dumpster & Porta Potty', 'California', '(619) 679-9844', 'Aqeel & Hammad (shared)']], 'electrical': [['Electrical', 'Toll-free (US)', '(866) 687-4517', 'Office']], 'emergency': [['24/7 Emergency / General', 'Florida', '(386) 296-6181', 'Office']], 'flooring': [['Carpet & Flooring', 'Ohio', '(380) 333-0948', 'Aqeel & Hammad (shared)']], 'foundation': [['Foundation Repair', 'Ohio', '(614) 543-4941', 'Aqeel & Hammad (shared)']], 'garage-doors': [['Garage Doors', 'California', '(831) 293-1196', 'Office'], ['Garage Doors', 'Massachusetts', '(413) 603-1224', 'Imran Gurmani'], ['Garage Doors', 'Massachusetts', '(413) 603-1645', 'Aqeel'], ['Garage Doors', 'Massachusetts', '(413) 500-8005', 'Hammad'], ['Garage Doors', 'California', '(323) 916-2354', 'Main line'], ['Garage Doors', 'Toll-free (US)', '(833) 360-5914', 'Main line']], 'gutters': [['Gutters', 'Ohio', '(614) 543-4972', 'Aqeel & Hammad (shared)']], 'hvac': [['HVAC', 'California', '(858) 955-0579', 'Office'], ['HVAC', 'California', '(619) 732-7457', 'Imran Gurmani'], ['HVAC', 'California', '(619) 927-1709', 'Aqeel'], ['HVAC', 'California', '(619) 833-1405', 'Hammad']], 'painting': [['Painting', 'Florida', '(321) 478-0719', 'Office'], ['Painting', 'California', '(831) 282-6157', 'Imran Gurmani'], ['Painting', 'Ohio', '(380) 237-1699', 'Aqeel'], ['Painting', 'Florida', '(321) 641-0436', 'Hammad'], ['Painting', 'California', '(831) 282-7533', 'Qaisar']], 'pest-control': [['Pest Control', 'California', '(323) 218-8406', 'Main line'], ['Pest Control', 'California', '(619) 703-0463', 'Imran Gurmani'], ['Pest Control', 'Nevada', '(725) 226-2097', 'Aqeel'], ['Pest Control', 'California', '(323) 677-2783', 'Hammad'], ['Pest Control', 'New York', '(607) 575-9110', 'Qaisar']], 'plumbing': [['Plumbing', 'Toll-free (US)', '(844) 578-1727', 'Office'], ['Plumbing', 'Colorado', '(720) 794-0844', 'Imran Gurmani'], ['Plumbing', 'Colorado', '(720) 832-8099', 'Aqeel'], ['Plumbing', 'Colorado', '(720) 664-0602', 'Hammad']], 'roofing': [['Roofing', 'Toll-free (US)', '(844) 211-0179', 'Office'], ['Roofing', 'New Jersey', '(908) 663-0061', 'Imran Gurmani'], ['Roofing', 'New Jersey', '(908) 731-8255', 'Aqeel'], ['Roofing', 'New Jersey', '(908) 740-8716', 'Hammad'], ['Roofing', 'Toll-free (US)', '(866) 492-3583', 'Main line']], 'siding': [['Siding', 'Nevada', '(725) 252-1744', 'Aqeel & Hammad (shared)']], 'solar': [['Solar', 'California', '(858) 341-0584', 'Aqeel & Hammad (shared)']], 'water-damage': [['Water Damage / Fire / Mold', 'New York', '(607) 900-1126', 'Aqeel & Hammad (shared)']], 'waterproofing': [['Waterproofing', 'New York', '(607) 318-0270', 'Aqeel & Hammad (shared)']], 'windows': [['Windows', 'Toll-free (US)', '(833) 754-3775', 'Aqeel & Hammad (shared)'], ['Windows', 'Toll-free (US)', '(833) 820-7586', 'Qaisar']]}
+def service_lines_section(slug, primary_phone):
+    rows = "".join(
+        '<li><strong>%s — %s:</strong> <a href="tel:+1%s">%s</a> '
+        '<span style="color:#6b7280">(%s line)</span></li>' % (
+            x[0], x[1], re.sub(r"\D", "", x[2]), x[2], x[3])
+        for x in SERVICE_LINES.get(slug, []) if x[2] != primary_phone)
+    if not rows:
+        rows = '<li><a href="/service-lines/">See all service lines by state</a></li>'
+    return ('<!-- service-lines --><div class="card"><h2>More lines for this service, by state</h2>'
+            '<ul>' + rows + '</ul><p><a href="/service-lines/">All service lines by state &rarr;</a></p>'
+            '<p style="font-size:13px;color:#6b7280">Tracked partner lines — calls may be routed and recorded for quality and billing. The state shown is the line’s area-code state (or toll-free), not a claim that the pro is based in that state.</p></div>')
 
 # Existing hand-built Miami pages (tools/generate-service-pages.js owns
 # these); this generator only adds combos not already covered there.
@@ -208,6 +222,7 @@ def build_page(city, service, pros, all_pages):
 {related_html}  <h2>Free homeowner tools</h2>
   <p>Planning a bigger project? Get <a href="{SITE}/bathroom-remodel-quotes/">free bathroom remodel quotes</a> or <a href="{SITE}/replacement-windows-quotes/">free replacement windows quotes</a> from local pros — short form, no commitment. Hired a pro already? <a href="{SITE}/leave-a-review/">Leave a review</a>. Own a listed business? <a href="{SITE}/claim-your-listing/">Claim your listing</a> free. See <a href="{SITE}/tools/">all free FixProsList tools</a>.</p>
   <p><a href="{SITE}/#/browse">Browse all local pros on FixProsList &rarr;</a></p>
+{service_lines_section(slug, phone)}
 </main>
 <footer class="site">&copy; FixProsList &middot; <a href="{SITE}/">fixproslist.com</a> &middot; Find local home-service pros and call them directly. &middot; <a href="{SITE}/tools/">Free tools</a> &middot; <a href="{SITE}/bathroom-remodel-quotes/">Bathroom remodel quotes</a> &middot; <a href="{SITE}/replacement-windows-quotes/">Replacement windows quotes</a> &middot; <a href="{SITE}/leave-a-review/">Leave a review</a> &middot; <a href="{SITE}/claim-your-listing/">Claim your listing</a></footer>
 </body>

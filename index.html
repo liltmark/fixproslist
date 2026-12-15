@@ -1270,6 +1270,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
         <ul>
           <li><a href="#/about">About</a></li>
           <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/service-lines/">Service Lines by State</a></li>
           <li><a href="#/blog">Blog — Homeowner Guides</a></li>
           <li><a href="#/terms">Terms of Use</a></li>
           <li><a href="#/privacy">Privacy Policy</a></li>
@@ -1327,10 +1328,10 @@ var LISTINGS = [
   { id:"easytofix-electrical", business:"EasyToFix Homes", service:"electrical", phone:"(866) 687-4517", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Electrical services include panel upgrades, wiring and rewiring, lighting installation, ceiling fans, and fault troubleshooting." },
-  { id:"easytofix-garage-doors", business:"EasyToFix Homes", service:"garage-doors", phone:"(386) 296-6181", tier:"advertised",
+  { id:"easytofix-garage-doors", business:"EasyToFix Homes", service:"garage-doors", phone:"(831) 293-1196", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Garage door services include broken spring replacement, opener repair and installation, off-track doors, and new door installation." },
-  { id:"easytofix-roofing", business:"EasyToFix Homes", service:"roofing", phone:"(833) 461-1023", tier:"advertised",
+  { id:"easytofix-roofing", business:"EasyToFix Homes", service:"roofing", phone:"(844) 211-0179", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
     about: ABOUT_BASE + " Roofing services include leak repair, shingle replacement, full roof replacement, and storm-damage response." },
   { id:"easytofix-appliances", business:"EasyToFix Homes", service:"appliances", phone:"(323) 831-1502", tier:"advertised",
@@ -1347,7 +1348,13 @@ var LISTINGS = [
     about: ABOUT_BASE + " Handyman services include minor home repairs, furniture assembly, TV and shelf mounting, drywall patching, door and lock fixes, and general home maintenance." },
   { id:"easytofix-emergency", business:"EasyToFix Homes", service:"emergency", phone:"(386) 296-6181", tier:"advertised",
     city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
-    about: ABOUT_BASE + " The 24/7 emergency dispatch line handles burst pipes, major leaks, power problems, and any urgent home repair — nights, weekends, and holidays." }
+    about: ABOUT_BASE + " The 24/7 emergency dispatch line handles burst pipes, major leaks, power problems, and any urgent home repair — nights, weekends, and holidays."  },
+  { id:"easytofix-pest-control", business:"EasyToFix Homes", service:"pest-control", phone:"(323) 218-8406", tier:"advertised",
+    city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
+    about: ABOUT_BASE + " Pest control services include ants, roaches, rodents, termites, and recurring prevention plans." },
+  { id:"easytofix-flooring", business:"EasyToFix Homes", service:"flooring", phone:"(380) 333-0948", tier:"advertised",
+    city:"Miami Beach", state:"FL", area:"Miami Beach & nationwide dispatch", hours:"Open 24 hours · 7 days a week",
+    about: ABOUT_BASE + " Carpet and flooring services include carpet installation, hardwood, laminate, tile, and vinyl floors." }
 ];
 /* Every listing carries a website field. EasyToFix Homes' site is easytofix.homes;
    future listings added above can set their own `website` value. */
@@ -1389,9 +1396,21 @@ function websiteHTML(l){
   return '<a class="weblink" href="' + esc(l.website) + '" target="_blank" rel="nofollow noopener">Visit Website ↗</a>';
 }
 
-var TRACKED_LINES = {"8445781727":1,"8334611023":1,"3214780719":1,"8666874517":1,"8589550579":1,"3238311502":1,"3232188406":1,"3862966181":1};
+var TRACKED_LINES = {"8445781727":1,"8442110179":1,"8666874517":1,"8312931196":1,"3862966181":1,"3238311502":1,"8589550579":1,"3214780719":1,"3232188406":1,"7207940844":1,"4136031224":1,"8312826157":1,"9086630061":1,"6197030463":1,"6197327457":1,"7208328099":1,"4136031645":1,"3802371699":1,"9087318255":1,"7252262097":1,"6199271709":1,"7206640602":1,"4135008005":1,"3216410436":1,"9087408716":1,"3236772783":1,"6198331405":1,"3803330948":1,"8317037953":1,"6196799844":1,"6145434941":1,"6145434972":1,"7252521744":1,"8583410584":1,"6079001126":1,"6073180270":1,"8337543775":1,"8312827533":1,"6075759110":1,"8338207586":1,"3239162354":1,"8333605914":1,"8664923583":1};
 function isTracked(phone){ var d=String(phone||"").replace(/\D/g,""); if(d.length===11&&d.charAt(0)==="1")d=d.slice(1); return !!TRACKED_LINES[d]; }
 function trackedNote(phone){ return isTracked(phone) ? '<p style="font-size:.8rem;color:var(--ink2);margin:8px 0 0">Tracked partner line — calls may be routed and recorded for quality and billing.</p>' : ''; }
+var SERVICE_LINES = {"appliances": [["Appliance Repair", "California", "(323) 831-1502", "Office"]], "biohazard": [["Biohazard Cleanup", "California", "(831) 703-7953", "Aqeel & Hammad (shared)"]], "dumpster": [["Dumpster & Porta Potty", "California", "(619) 679-9844", "Aqeel & Hammad (shared)"]], "electrical": [["Electrical", "Toll-free (US)", "(866) 687-4517", "Office"]], "emergency": [["24/7 Emergency / General", "Florida", "(386) 296-6181", "Office"]], "flooring": [["Carpet & Flooring", "Ohio", "(380) 333-0948", "Aqeel & Hammad (shared)"]], "foundation": [["Foundation Repair", "Ohio", "(614) 543-4941", "Aqeel & Hammad (shared)"]], "garage-doors": [["Garage Doors", "California", "(831) 293-1196", "Office"], ["Garage Doors", "Massachusetts", "(413) 603-1224", "Imran Gurmani"], ["Garage Doors", "Massachusetts", "(413) 603-1645", "Aqeel"], ["Garage Doors", "Massachusetts", "(413) 500-8005", "Hammad"], ["Garage Doors", "California", "(323) 916-2354", "Main line"], ["Garage Doors", "Toll-free (US)", "(833) 360-5914", "Main line"]], "gutters": [["Gutters", "Ohio", "(614) 543-4972", "Aqeel & Hammad (shared)"]], "hvac": [["HVAC", "California", "(858) 955-0579", "Office"], ["HVAC", "California", "(619) 732-7457", "Imran Gurmani"], ["HVAC", "California", "(619) 927-1709", "Aqeel"], ["HVAC", "California", "(619) 833-1405", "Hammad"]], "painting": [["Painting", "Florida", "(321) 478-0719", "Office"], ["Painting", "California", "(831) 282-6157", "Imran Gurmani"], ["Painting", "Ohio", "(380) 237-1699", "Aqeel"], ["Painting", "Florida", "(321) 641-0436", "Hammad"], ["Painting", "California", "(831) 282-7533", "Qaisar"]], "pest-control": [["Pest Control", "California", "(323) 218-8406", "Main line"], ["Pest Control", "California", "(619) 703-0463", "Imran Gurmani"], ["Pest Control", "Nevada", "(725) 226-2097", "Aqeel"], ["Pest Control", "California", "(323) 677-2783", "Hammad"], ["Pest Control", "New York", "(607) 575-9110", "Qaisar"]], "plumbing": [["Plumbing", "Toll-free (US)", "(844) 578-1727", "Office"], ["Plumbing", "Colorado", "(720) 794-0844", "Imran Gurmani"], ["Plumbing", "Colorado", "(720) 832-8099", "Aqeel"], ["Plumbing", "Colorado", "(720) 664-0602", "Hammad"]], "roofing": [["Roofing", "Toll-free (US)", "(844) 211-0179", "Office"], ["Roofing", "New Jersey", "(908) 663-0061", "Imran Gurmani"], ["Roofing", "New Jersey", "(908) 731-8255", "Aqeel"], ["Roofing", "New Jersey", "(908) 740-8716", "Hammad"], ["Roofing", "Toll-free (US)", "(866) 492-3583", "Main line"]], "siding": [["Siding", "Nevada", "(725) 252-1744", "Aqeel & Hammad (shared)"]], "solar": [["Solar", "California", "(858) 341-0584", "Aqeel & Hammad (shared)"]], "water-damage": [["Water Damage / Fire / Mold", "New York", "(607) 900-1126", "Aqeel & Hammad (shared)"]], "waterproofing": [["Waterproofing", "New York", "(607) 318-0270", "Aqeel & Hammad (shared)"]], "windows": [["Windows", "Toll-free (US)", "(833) 754-3775", "Aqeel & Hammad (shared)"], ["Windows", "Toll-free (US)", "(833) 820-7586", "Qaisar"]]};
+function serviceLinesHTML(service, primaryPhone){
+  var ls = SERVICE_LINES[service] || [];
+  var rows = ls.filter(function(x){ return x[2] !== primaryPhone; }).map(function(x){
+    return '<li><strong>' + esc(x[0]) + ' \u2014 ' + esc(x[1]) + ':</strong> <a href="tel:+1' +
+      x[2].replace(/\D/g,"") + '">' + esc(x[2]) + '</a> <span style="color:var(--ink2)">(' + esc(x[3]) + ' line)</span></li>';
+  }).join("");
+  if (!rows) rows = '<li><a href="/service-lines/">See all service lines by state</a></li>';
+  return '<h3 style="margin-top:22px">More lines for this service, by state</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px">' + rows + '</ul>' +
+    '<p style="margin:10px 0 0"><a href="/service-lines/">All service lines by state \u2192</a></p>' +
+    '<p style="font-size:.82rem;color:var(--ink2);margin:8px 0 0">Tracked partner lines \u2014 calls may be routed and recorded for quality and billing. The state shown is the line\u2019s area-code state (or toll-free), not a claim that the pro is based in that state.</p>';
+}
 function openBadge(hours){ return /24/.test(String(hours||"")) ? '<span class="badge badge-open">Open Now</span>' : ''; }
 function cardHTML(l){
   var s = svc(l.service);
@@ -1685,6 +1704,7 @@ function renderDetail(id){
     '<div class="detail-grid">' +
       '<div class="panel"><h3>About</h3><p style="color:var(--ink2);margin:0">' + esc(l.about) + '</p>' +
       '<h3 style="margin-top:22px">Services</h3><p style="margin:0"><span class="badge badge-free" style="font-size:.8rem;text-transform:none;letter-spacing:0;padding:6px 12px">' + esc(s.name) + '</span></p>' +
+      serviceLinesHTML(l.service, l.phone) +
       '<h3 style="margin-top:22px">Reviews &amp; credentials</h3><p style="color:var(--ink2);margin:0">No rating or reviews are published for this listing on FixProsList yet, so we show none rather than invent them. Ask the pro for their license and insurance details before hiring. Hired them already? <a href="/leave-a-review/">Leave a review</a>.</p>' +
       '<p style="margin-top:26px"><a class="report" href="mailto:info@fixproslist.com?subject=Report%20listing%3A%20' + encodeURIComponent(l.business + " (" + l.id + ")") + '">Report this listing</a></p></div>' +
       '<div class="panel"><h3>Contact this pro</h3><div class="big-call">' +
@@ -2024,6 +2044,7 @@ function renderArticle(slug){
         '<a class="seelink" href="#/miami/' + s.slug + '">See ' + esc(s.plural) + ' in Miami, FL →</a>' +
         '<a class="seelink" href="#/browse">Browse all pros →</a>' +
       '</div></div>' +
+      serviceLinesHTML(a.service, pro ? pro.phone : "") +
     '</article>' +
     '<section class="block" style="padding-top:34px"><div class="sec-head"><div><h2>More from the blog</h2></div>' +
     '<a class="more" href="#/blog">All guides →</a></div>' +
@@ -2236,8 +2257,8 @@ route();
   var PROS={
     plumbing:{name:'Plumbing',phone:'(844) 578-1727',href:'#/miami/plumbing'},
     electrical:{name:'Electrical',phone:'(866) 687-4517',href:'#/miami/electrical'},
-    'garage doors':{name:'Garage Doors',phone:'(386) 296-6181',href:'#/miami/garage-doors'},
-    roofing:{name:'Roofing',phone:'(833) 461-1023',href:'#/miami/roofing'},
+    'garage doors':{name:'Garage Doors',phone:'(831) 293-1196',href:'#/miami/garage-doors'},
+    roofing:{name:'Roofing',phone:'(844) 211-0179',href:'#/miami/roofing'},
     appliances:{name:'Appliance Repair',phone:'(323) 831-1502',href:'#/miami/appliances'},
     hvac:{name:'HVAC',phone:'(858) 955-0579',href:'#/miami/hvac'},
     painting:{name:'Painting',phone:'(321) 478-0719',href:'#/miami/painting'},
@@ -2251,7 +2272,7 @@ route();
     var q=' '+raw.toLowerCase()+' ';
     function has(){for(var i=0;i<arguments.length;i++){if(q.indexOf(arguments[i])>-1)return true}return false}
     if(has('water heater')) return 'A failing water heater usually warns you first — rumbling, rusty water, puddles at the base. Read <a href="#/blog/signs-your-water-heater-is-about-to-fail">7 Signs Your Water Heater Is About to Fail</a>, or call a plumbing pro now: <a href="tel:+18445781727">(844) 578-1727</a>.';
-    if(has('roof leak','new roof','roof repair','replace my roof','roof replacement')) return 'One leak does not always mean a new roof — our guide walks you through the decision: <a href="#/blog/new-roof-vs-roof-repair-how-to-decide">New Roof vs Roof Repair</a>. The roofing pros listed here focus on new installations and full replacements — call <a href="tel:+18334611023">(833) 461-1023</a> for a free written quote.';
+    if(has('roof leak','new roof','roof repair','replace my roof','roof replacement')) return 'One leak does not always mean a new roof — our guide walks you through the decision: <a href="#/blog/new-roof-vs-roof-repair-how-to-decide">New Roof vs Roof Repair</a>. The roofing pros listed here focus on new installations and full replacements — call <a href="tel:+18442110179">(844) 211-0179</a> for a free written quote.';
     if(has('how much','plumber cost','price of','cost of a plumber')) return 'There is no single price — it depends on the job. This guide explains exactly what you are paying for: <a href="#/blog/how-much-does-a-plumber-cost-2026">How Much Does a Plumber Cost in 2026?</a> For a real quote on your job, call <a href="tel:+18445781727">(844) 578-1727</a>.';
     if(has('plumb')) return proAnswer(PROS.plumbing);
     if(has('electric')) return proAnswer(PROS.electrical);

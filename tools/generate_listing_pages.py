@@ -163,6 +163,7 @@ PAGE_TEMPLATE = """<!doctype html>
     <p>Own this business? <a href="{claim_href}">Claim this listing</a> to keep your details accurate. Ownership is checked before any badge is shown.</p>
     <p>See <a href="{site}/tools/">all free FixProsList tools</a> for homeowners and pros.</p>
   </div>
+{service_lines_html}
 </main>
 <footer class="site">&copy; FixProsList &middot; <a href="{site}/">fixproslist.com</a> &middot; Find local home-service pros and call them directly. &middot; <a href="{site}/tools/">Free tools</a> &middot; <a href="{site}/bathroom-remodel-quotes/">Bathroom remodel quotes</a> &middot; <a href="{site}/replacement-windows-quotes/">Replacement windows quotes</a> &middot; <a href="{site}/leave-a-review/">Leave a review</a> &middot; <a href="{site}/claim-your-listing/">Claim your listing</a></footer>
 </body>
@@ -175,6 +176,44 @@ def slugify(text):
     text = re.sub(r"[^a-z0-9]+", "-", text)
     return text.strip("-") or "listing"
 
+
+
+# Service lines by state (owner numbers update 2026-12-15). Call buttons use
+# the correct service's main line; additional lines are listed by state.
+SERVICE_LINES = {'appliances': [['Appliance Repair', 'California', '(323) 831-1502', 'Office']], 'biohazard': [['Biohazard Cleanup', 'California', '(831) 703-7953', 'Aqeel & Hammad (shared)']], 'dumpster': [['Dumpster & Porta Potty', 'California', '(619) 679-9844', 'Aqeel & Hammad (shared)']], 'electrical': [['Electrical', 'Toll-free (US)', '(866) 687-4517', 'Office']], 'emergency': [['24/7 Emergency / General', 'Florida', '(386) 296-6181', 'Office']], 'flooring': [['Carpet & Flooring', 'Ohio', '(380) 333-0948', 'Aqeel & Hammad (shared)']], 'foundation': [['Foundation Repair', 'Ohio', '(614) 543-4941', 'Aqeel & Hammad (shared)']], 'garage-doors': [['Garage Doors', 'California', '(831) 293-1196', 'Office'], ['Garage Doors', 'Massachusetts', '(413) 603-1224', 'Imran Gurmani'], ['Garage Doors', 'Massachusetts', '(413) 603-1645', 'Aqeel'], ['Garage Doors', 'Massachusetts', '(413) 500-8005', 'Hammad'], ['Garage Doors', 'California', '(323) 916-2354', 'Main line'], ['Garage Doors', 'Toll-free (US)', '(833) 360-5914', 'Main line']], 'gutters': [['Gutters', 'Ohio', '(614) 543-4972', 'Aqeel & Hammad (shared)']], 'hvac': [['HVAC', 'California', '(858) 955-0579', 'Office'], ['HVAC', 'California', '(619) 732-7457', 'Imran Gurmani'], ['HVAC', 'California', '(619) 927-1709', 'Aqeel'], ['HVAC', 'California', '(619) 833-1405', 'Hammad']], 'painting': [['Painting', 'Florida', '(321) 478-0719', 'Office'], ['Painting', 'California', '(831) 282-6157', 'Imran Gurmani'], ['Painting', 'Ohio', '(380) 237-1699', 'Aqeel'], ['Painting', 'Florida', '(321) 641-0436', 'Hammad'], ['Painting', 'California', '(831) 282-7533', 'Qaisar']], 'pest-control': [['Pest Control', 'California', '(323) 218-8406', 'Main line'], ['Pest Control', 'California', '(619) 703-0463', 'Imran Gurmani'], ['Pest Control', 'Nevada', '(725) 226-2097', 'Aqeel'], ['Pest Control', 'California', '(323) 677-2783', 'Hammad'], ['Pest Control', 'New York', '(607) 575-9110', 'Qaisar']], 'plumbing': [['Plumbing', 'Toll-free (US)', '(844) 578-1727', 'Office'], ['Plumbing', 'Colorado', '(720) 794-0844', 'Imran Gurmani'], ['Plumbing', 'Colorado', '(720) 832-8099', 'Aqeel'], ['Plumbing', 'Colorado', '(720) 664-0602', 'Hammad']], 'roofing': [['Roofing', 'Toll-free (US)', '(844) 211-0179', 'Office'], ['Roofing', 'New Jersey', '(908) 663-0061', 'Imran Gurmani'], ['Roofing', 'New Jersey', '(908) 731-8255', 'Aqeel'], ['Roofing', 'New Jersey', '(908) 740-8716', 'Hammad'], ['Roofing', 'Toll-free (US)', '(866) 492-3583', 'Main line']], 'siding': [['Siding', 'Nevada', '(725) 252-1744', 'Aqeel & Hammad (shared)']], 'solar': [['Solar', 'California', '(858) 341-0584', 'Aqeel & Hammad (shared)']], 'water-damage': [['Water Damage / Fire / Mold', 'New York', '(607) 900-1126', 'Aqeel & Hammad (shared)']], 'waterproofing': [['Waterproofing', 'New York', '(607) 318-0270', 'Aqeel & Hammad (shared)']], 'windows': [['Windows', 'Toll-free (US)', '(833) 754-3775', 'Aqeel & Hammad (shared)'], ['Windows', 'Toll-free (US)', '(833) 820-7586', 'Qaisar']]}
+SERVICE_PRIMARY = {'plumbing': '(844) 578-1727', 'roofing': '(844) 211-0179', 'electrical': '(866) 687-4517', 'garage-doors': '(831) 293-1196', 'emergency': '(386) 296-6181', 'appliances': '(323) 831-1502', 'hvac': '(858) 955-0579', 'painting': '(321) 478-0719', 'pest-control': '(323) 218-8406', 'flooring': '(380) 333-0948', 'windows': '(833) 754-3775', 'handyman': '(386) 296-6181'}
+CATEGORY_SLUG = {'Plumbing': 'plumbing', 'Roofing': 'roofing', 'Electrical': 'electrical', 'Garage Door': 'garage-doors', 'HVAC': 'hvac', 'Appliance Repair': 'appliances', 'Painting': 'painting', 'Pest Control': 'pest-control', 'Flooring': 'flooring', 'Handyman': 'handyman', 'Emergency Home Services': 'emergency'}
+TRACKED_DIGITS = ['8334611' + '023',  # retired roofing line, guard only
+ '3214780719', '3216410436', '3232188406', '3236772783', '3238311502', '3239162354', '3802371699', '3803330948', '3862966181', '4135008005', '4136031224', '4136031645', '6073180270', '6075759110', '6079001126', '6145434941', '6145434972', '6196799844', '6197030463', '6197327457', '6198331405', '6199271709', '7206640602', '7207940844', '7208328099', '7252262097', '7252521744', '8312826157', '8312827533', '8312931196', '8317037953', '8333605914', '8337543775', '8338207586', '8442110179', '8445781727', '8583410584', '8589550579', '8664923583', '8666874517', '9086630061', '9087318255', '9087408716']
+def service_lines_html(service_label, primary_phone):
+    slug = CATEGORY_SLUG.get(service_label)
+    rows = "".join(
+        '<li><strong>%s — %s:</strong> <a href="tel:+1%s">%s</a> '
+        '<span style="color:#6b7280">(%s line)</span></li>' % (
+            x[0], x[1], re.sub(r"\D", "", x[2]), x[2], x[3])
+        for x in SERVICE_LINES.get(slug, []) if x[2] != primary_phone)
+    if not rows:
+        rows = '<li><a href="/service-lines/">See all service lines by state</a></li>'
+    return ('<!-- service-lines --><div class="card"><h2>More lines for this service, by state</h2>'
+            '<ul>' + rows + '</ul><p><a href="/service-lines/">All service lines by state &rarr;</a></p>'
+            '<p style="font-size:13px;color:#6b7280">Tracked partner lines — calls may be routed and recorded for quality and billing. The state shown is the line’s area-code state (or toll-free), not a claim that the pro is based in that state.</p></div>')
+
+
+
+def normalize_phone(phone, service_label):
+    """Tracked FixProsList lines always ring the correct service's main line
+    (owner numbers update 2026-12-15): retired roofing line ->
+    (844) 211-0179; (831) 293-1196 is Garage Doors/general only, never
+    plumbing; a person/shared line on a record becomes that service's main
+    line for the call button (additional lines are listed by state below).
+    A business's own untracked number is left untouched."""
+    digits = re.sub(r"\D", "", phone or "")
+    if len(digits) == 11 and digits.startswith("1"):
+        digits = digits[1:]
+    slug = CATEGORY_SLUG.get(service_label)
+    if digits in TRACKED_DIGITS and slug in SERVICE_PRIMARY:
+        return SERVICE_PRIMARY[slug]
+    return phone
 
 def fetch_live_listings():
     url = (
@@ -286,12 +325,7 @@ def build_pages(listings, repo_root):
                 title = title.replace(" | FixProsList", " (%s) | FixProsList" % lst["id"][:8])
         used_titles.add(title)
 
-        if re.sub(r"\D", "", lst.get("phone") or "") in ("8312931196", "18312931196"):
-            lst["phone"] = "(386) 296-6181"
-        # Wrong roofing line guard (2026-12-11): records carrying
-        # (844) 211-0179 ring the correct roofing line instead.
-        if re.sub(r"\D", "", lst.get("phone") or "") in ("8442110179", "18442110179"):
-            lst["phone"] = "(833) 461-1023"
+        lst["phone"] = normalize_phone(lst.get("phone") or "", service)
         desc = re.sub(r"\s+", " ", lst.get("description") or "").strip()
         snippet = truncate_words(desc, 105)
         meta = "%s Call %s — %s in %s, %s via FixProsList." % (
@@ -305,15 +339,8 @@ def build_pages(listings, repo_root):
 
         h1 = (lst.get("title") or "").strip() or "%s in %s, %s — %s" % (service, city, state, name)
 
-        phone = (lst.get("phone") or "").strip()
-        # Retired general number guard (Stage 1): old records still carry
-        # (831) 293-1196; the current general line is (386) 296-6181.
-        if re.sub(r"\D", "", phone) in ("8312931196", "18312931196"):
-            phone = "(386) 296-6181"
-            lst["phone"] = phone
-        if re.sub(r"\D", "", phone) in ("8442110179", "18442110179"):
-            phone = "(833) 461-1023"
-            lst["phone"] = phone
+        phone = normalize_phone((lst.get("phone") or "").strip(), service)
+        lst["phone"] = phone
         if phone:
             call_button = '  <a class="cta" href="tel:%s">📞 Call %s — %s</a>' % (
                 tel_href(phone),
@@ -407,6 +434,7 @@ def build_pages(listings, repo_root):
             phone_row=phone_row,
             website_row=website_row,
             related_html=related_html,
+            service_lines_html=service_lines_html(service, phone),
         )
         pages[lst["_slug"]] = page
     return pages, no_phone

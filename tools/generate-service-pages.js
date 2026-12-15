@@ -65,13 +65,13 @@ function extractVarSource(src, name) {
   return src.slice(i, end);
 }
 
-const dataSrc = ["BRAND", "SERVICES", "ABOUT_BASE", "LISTINGS", "PHONE_SVG", "WEB_SVG"]
+const dataSrc = ["BRAND", "SERVICES", "ABOUT_BASE", "LISTINGS", "PHONE_SVG", "WEB_SVG", "SERVICE_LINES"]
   .map((n) => "var " + n + " = " + extractVarSource(html, n) + ";")
   .join("\n");
 const data = new Function(
-  dataSrc + "\nreturn { BRAND, SERVICES, LISTINGS, PHONE_SVG, WEB_SVG };"
+  dataSrc + "\nreturn { BRAND, SERVICES, LISTINGS, PHONE_SVG, WEB_SVG, SERVICE_LINES };"
 )();
-const { SERVICES, LISTINGS, PHONE_SVG, WEB_SVG } = data;
+const { SERVICES, LISTINGS, PHONE_SVG, WEB_SVG, SERVICE_LINES } = data;
 const BRAND = data.BRAND;
 // The SPA defaults every listing's website at runtime; mirror that default.
 for (const l of LISTINGS) if (!l.website) l.website = "https://easytofix.homes";
@@ -182,6 +182,20 @@ function headFor(title, desc, canonical, jsonLd) {
     styleBlock + "\n" + GA4_SNIPPET + EVENTS_SNIPPET + "</head>";
 }
 
+
+// Service lines by state (owner numbers update 2026-12-15). SERVICE_LINES is
+// extracted from index.html so there is one source of truth.
+function serviceLinesSection(service, primaryPhone) {
+  const ls = (SERVICE_LINES[service] || []).filter((x) => x[2] !== primaryPhone);
+  const rows = ls.length ? ls.map((x) =>
+    '<li><strong>' + esc(x[0]) + ' \u2014 ' + esc(x[1]) + ':</strong> <a href="tel:+1' +
+    x[2].replace(/\D/g, "") + '">' + esc(x[2]) + '</a> <span style="color:#6b7280">(' + esc(x[3]) + ' line)</span></li>').join("")
+    : '<li><a href="/service-lines/">See all service lines by state</a></li>';
+  return '<!-- service-lines --><div class="card"><h2>More lines for this service, by state</h2><ul>' + rows + '</ul>' +
+    '<p><a href="/service-lines/">All service lines by state \u2192</a></p>' +
+    '<p style="font-size:13px;color:#6b7280">Tracked partner lines \u2014 calls may be routed and recorded for quality and billing. The state shown is the line\u2019s area-code state (or toll-free), not a claim that the pro is based in that state.</p></div>';
+}
+
 function servicePage(s) {
   const canonical = SITE + "/miami/" + s.slug + "/";
   const inCity = LISTINGS.filter((l) =>
@@ -251,6 +265,7 @@ function servicePage(s) {
     '<section class="block" style="padding-top:24px">' +
       groupHTML("Advertised Pros — Sponsored", ads, ctx) +
       groupHTML("Published Listings — Free", free, ctx) +
+      serviceLinesSection(s.slug, pro ? pro.phone : "") +
       '<div class="cta-band" style="margin-top:36px"><div><h2>Do ' + esc(s.name.toLowerCase()) + " work in Miami?</h2>" +
       "<p>This page is where Miami homeowners look first. A Published listing is free — an Advertised listing puts you above everyone else here.</p></div>" +
       '<a class="btn btn-accent" href="/#/add-your-business">List Your Business Free</a></div>' +

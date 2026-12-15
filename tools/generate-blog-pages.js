@@ -58,13 +58,13 @@ function extractVarSource(src, name) {
   return src.slice(i, end);
 }
 
-const dataSrc = ["BRAND", "SERVICES", "ABOUT_BASE", "LISTINGS", "ARTICLES", "PHONE_SVG"]
+const dataSrc = ["BRAND", "SERVICES", "ABOUT_BASE", "LISTINGS", "ARTICLES", "PHONE_SVG", "SERVICE_LINES"]
   .map((n) => "var " + n + " = " + extractVarSource(html, n) + ";")
   .join("\n");
 const data = new Function(
-  dataSrc + "\nreturn { BRAND, SERVICES, LISTINGS, ARTICLES, PHONE_SVG };"
+  dataSrc + "\nreturn { BRAND, SERVICES, LISTINGS, ARTICLES, PHONE_SVG, SERVICE_LINES };"
 )();
-const { ARTICLES, SERVICES, LISTINGS, PHONE_SVG } = data;
+const { ARTICLES, SERVICES, LISTINGS, PHONE_SVG, SERVICE_LINES } = data;
 const BRAND = data.BRAND;
 
 function svc(slug) { for (const s of SERVICES) if (s.slug === slug) return s; return null; }
@@ -181,6 +181,20 @@ function toolLinksFor(a) {
   return '<p style="margin:0 0 14px">Free tools for this job: ' + links.join(" &nbsp; ") + "</p>";
 }
 
+
+// Service lines by state (owner numbers update 2026-12-15). SERVICE_LINES is
+// extracted from index.html so there is one source of truth.
+function serviceLinesSection(service, primaryPhone) {
+  const ls = (SERVICE_LINES[service] || []).filter((x) => x[2] !== primaryPhone);
+  const rows = ls.length ? ls.map((x) =>
+    '<li><strong>' + esc(x[0]) + ' \u2014 ' + esc(x[1]) + ':</strong> <a href="tel:+1' +
+    x[2].replace(/\D/g, "") + '">' + esc(x[2]) + '</a> <span style="color:#6b7280">(' + esc(x[3]) + ' line)</span></li>').join("")
+    : '<li><a href="/service-lines/">See all service lines by state</a></li>';
+  return '<!-- service-lines --><div class="card"><h2>More lines for this service, by state</h2><ul>' + rows + '</ul>' +
+    '<p><a href="/service-lines/">All service lines by state \u2192</a></p>' +
+    '<p style="font-size:13px;color:#6b7280">Tracked partner lines \u2014 calls may be routed and recorded for quality and billing. The state shown is the line\u2019s area-code state (or toll-free), not a claim that the pro is based in that state.</p></div>';
+}
+
 function articlePage(a) {
   const s = svc(a.service) || { name: a.category, plural: a.category, slug: a.service };
   let pro = null;
@@ -226,6 +240,7 @@ function articlePage(a) {
         '<a class="seelink" href="/#/miami/' + s.slug + '">See ' + esc(s.plural) + " in Miami, FL →</a>" +
         '<a class="seelink" href="/#/browse">Browse all pros →</a>' +
       "</div></div>" +
+    serviceLinesSection(a.service, pro ? pro.phone : "") +
     "</article>" +
     '<section class="block" style="padding-top:34px"><div class="sec-head"><div><h2>Related guides</h2></div>' +
     '<a class="more" href="/blog/">All guides →</a></div>' +
@@ -254,6 +269,10 @@ function blogIndexPage() {
 /* ---------- write pages ---------- */
 let written = 0;
 for (const a of ARTICLES) {
+  // ARTICLES in index.html is metadata-only since the Stage 1 slimming;
+  // full bodies live in the static blog pages. Never overwrite a static
+  // page with an excerpt-only render.
+  if (!Array.isArray(a.body)) { console.log("skip (no body in index):", a.slug); continue; }
   const dir = path.join(ROOT, "blog", a.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), articlePage(a));
