@@ -193,7 +193,9 @@ def build_page(city, service, pros, all_pages):
 <meta property="og:title" content="{html.escape(title, quote=True)}" />
 <meta property="og:description" content="{html.escape(meta, quote=True)}" />
 <meta property="og:url" content="{url}" />
+<meta property="og:image" content="https://fixproslist.com/favicon-512.png" />
 <meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://fixproslist.com/favicon-512.png" />
 <title>{html.escape(title)}</title>
 <link rel="icon" href="/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
