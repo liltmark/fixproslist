@@ -1,7 +1,7 @@
 /* FixProsList customer conversion layer (2026-12-16)
    Sticky mobile call bar + short free-quote form + GA4 events.
-   Service-correct tracked lines (LeadSmart map 2026-12-15). Retired
-   (833) 461-1023 is never used. Honest copy only: no invented reviews,
+   Service-correct tracked lines (LeadSmart map 2026-12-15).
+   Honest copy only: no invented reviews,
    ratings, prices or coverage claims. */
 (function () {
   "use strict";
