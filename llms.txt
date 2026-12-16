@@ -98,6 +98,13 @@ Every FixProsList service line: https://fixproslist.com/service-lines/ — state
 - Dumpster & Porta Potty — California: +1 (619) 679-9844 (Shared line)
 - 24/7 Emergency / General — Florida: +1 (386) 296-6181 (Office line)
 
+## Search and archives
+
+- Search (guides, listings, services, cities): https://fixproslist.com/search/
+- Blog categories: https://fixproslist.com/blog/category/
+- Services archive: https://fixproslist.com/services/
+- Cities archive: https://fixproslist.com/cities/
+
 ## Contact
 
 - Email: info@fixproslist.com
