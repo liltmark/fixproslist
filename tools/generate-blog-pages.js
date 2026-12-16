@@ -248,7 +248,7 @@ function articlePage(a) {
 
   return "<!doctype html>\n<html lang=\"en\">\n" +
     headFor(a.title + " | " + BRAND + " Blog", a.excerpt, canonical, image, JSON.stringify([ld, breadcrumbLd(a.title, canonical)], null, 2)) +
-    "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n</body>\n</html>\n";
+    "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n<script src=\"/assets/customer-quote.js\" defer></script></body>\n</html>\n";
 }
 
 function blogIndexPage() {
@@ -263,7 +263,7 @@ function blogIndexPage() {
     "</div></section>\n</div>";
   return "<!doctype html>\n<html lang=\"en\">\n" +
     headFor("Blog — Homeowner Guides | " + BRAND, desc, canonical, null, JSON.stringify(breadcrumbLd("Blog", canonical), null, 2)) +
-    "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n</body>\n</html>\n";
+    "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n<script src=\"/assets/customer-quote.js\" defer></script></body>\n</html>\n";
 }
 
 /* ---------- write pages ---------- */
