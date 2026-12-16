@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | FixProsList</title><meta name="description" content="Search FixProsList guides, local listings, services and cities in one place."><link rel="canonical" href="https://fixproslist.com/search/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FixProsList"><meta property="og:title" content="Search | FixProsList">
+<meta property="og:description" content="Search FixProsList guides, local listings, services and cities in one place."><meta property="og:url" content="https://fixproslist.com/search/"><meta property="og:image" content="https://fixproslist.com/blog/home-repair-tools-workbench.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Search | FixProsList"><meta name="twitter:description" content="Search FixProsList guides, local listings, services and cities in one place."><meta name="twitter:image" content="https://fixproslist.com/blog/home-repair-tools-workbench.jpg">
+<link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;color:#15222f;line-height:1.55}
+a{color:#123a66}header{background:#0d2b4d;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;margin-right:18px}header .brand{font-size:20px}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}h1{font-size:32px;line-height:1.2;margin:6px 0 10px}h2{margin:30px 0 10px}
+.lede{color:#4a5a6a;max-width:720px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border:1px solid #d8dee5;border-radius:12px;padding:16px;content-visibility:auto;contain-intrinsic-size:auto 140px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:#4a5a6a;font-size:14px}.meta{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#e85d1f;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chips a{background:#fff;border:1px solid #d8dee5;border-radius:999px;padding:6px 13px;text-decoration:none;font-size:14px}
+.searchbox{display:flex;gap:8px;margin:20px 0}.searchbox input{flex:1;padding:13px 15px;border:1.5px solid #d8dee5;border-radius:10px;font-size:16px}
+.searchbox button{background:#e85d1f;color:#fff;border:0;border-radius:10px;padding:0 22px;font-weight:700;cursor:pointer}
+footer{background:#0d2b4d;color:#cfe0f2;padding:26px 20px}footer a{color:#fff;margin-right:16px}
+.hero{width:100%;height:auto;border-radius:14px;margin:14px 0}ul.links{columns:2;padding-left:18px}@media(max-width:640px){ul.links{columns:1}h1{font-size:26px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TH73MX1N8C');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Search", "description": "Search FixProsList guides, local listings, services and cities in one place.", "url": "https://fixproslist.com/search/", "isPartOf": {"@type": "WebSite", "name": "FixProsList", "url": "https://fixproslist.com/", "potentialAction": {"@type": "SearchAction", "target": "https://fixproslist.com/search/?q={search_term_string}", "query-input": "required name=search_term_string"}}}</script></head><body>
+<header><a class="brand" href="/">FixProsList</a><a href="/search/">Search</a><a href="/services/">Services</a><a href="/cities/">Cities</a><a href="/blog/">Blog</a><a href="/blog/category/">Categories</a><a href="/tools/">Free Tools</a><a href="/about.html">About</a></header>
+<main class="wrap"><h1>Search FixProsList</h1><p class="lede">Search 194 guides, 143 listings, services and cities in one place.</p>
+<form class="searchbox" action="/search/" method="get" role="search"><input id="q" type="search" name="q" placeholder="Try: plumber miami, roof cost, garage door…" aria-label="Search FixProsList" autocomplete="off"><button type="submit">Search</button></form>
+<nav class="chips" id="filters"><a href="#" data-type="">All</a><a href="#" data-type="Guide">Guides</a><a href="#" data-type="Listing">Listings</a><a href="#" data-type="City service">City services</a><a href="#" data-type="Service">Services</a><a href="#" data-type="City">Cities</a><a href="#" data-type="Category">Categories</a></nav>
+<p id="count" class="lede"></p><div id="results" class="grid"></div>
+<noscript><p>Search needs JavaScript. Browse <a href="/services/">services</a>, <a href="/cities/">cities</a> or <a href="/blog/category/">blog categories</a> instead.</p></noscript>
+<h2>Popular searches</h2><nav class="chips"><a href="/search/?q=plumber+miami">plumber miami</a><a href="/search/?q=roof+cost">roof cost</a><a href="/search/?q=garage+door">garage door</a><a href="/search/?q=hvac">hvac</a><a href="/search/?q=electrician">electrician</a><a href="/search/?q=water+heater">water heater</a></nav>
+<script>
+var INDEX=[],TYPE='';
+function esc(s){return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function run(){
+ var q=document.getElementById('q').value.trim().toLowerCase(),terms=q.split(/\s+/).filter(Boolean);
+ var scored=INDEX.map(function(e){
+   if(TYPE&&e.type!==TYPE)return null;
+   var hay=(e.t+' '+e.d+' '+e.kw).toLowerCase(),score=0;
+   for(var i=0;i<terms.length;i++){var t=terms[i];
+     if(e.t.toLowerCase().indexOf(t)>-1)score+=5;
+     else if(e.kw.toLowerCase().indexOf(t)>-1)score+=3;
+     else if(hay.indexOf(t)>-1)score+=1;
+     else return null;}
+   return {e:e,score:score};
+ }).filter(Boolean).sort(function(a,b){return b.score-a.score}).slice(0,60);
+ document.getElementById('count').textContent=q?(scored.length+' result'+(scored.length===1?'':'s')+' for "'+q+'"'):'Start typing, or pick a popular search below.';
+ document.getElementById('results').innerHTML=scored.map(function(r){var e=r.e;
+   return '<article class="card"><div class="meta">'+esc(e.type)+(e.cat?' · '+esc(e.cat):'')+'</div><h3><a href="'+esc(e.u)+'">'+esc(e.t)+'</a></h3><p>'+esc(e.d.slice(0,180))+'</p></article>'}).join('')
+   ||(q?'<p>No matches. Try fewer words, or browse <a href="/services/">services</a> and <a href="/cities/">cities</a>.</p>':'');
+}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){INDEX=d;
+ var p=new URLSearchParams(location.search);var q=p.get('q')||p.get('s')||'';
+ document.getElementById('q').value=q;run();
+}).catch(function(){document.getElementById('count').textContent='Search index could not load. Browse services, cities or categories below.'});
+document.getElementById('q').addEventListener('input',run);
+document.querySelector('form.searchbox').addEventListener('submit',function(ev){ev.preventDefault();history.replaceState(null,'','/search/?q='+encodeURIComponent(document.getElementById('q').value));run();});
+document.getElementById('filters').addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a)return;ev.preventDefault();TYPE=a.dataset.type;run();});
+</script></main>
+<footer><a href="/">Home</a><a href="/search/">Search</a><a href="/services/">Services</a><a href="/cities/">Cities</a><a href="/blog/">Blog</a><a href="/blog/category/">Blog Categories</a><a href="/blog/tag/">Tags</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+<p>FixProsList is a home-services directory. It does not perform the work and never takes advance payments — you pay your pro directly. General line: <a href="tel:+13862966181">+1 (386) 296-6181</a></p></footer>
+</body></html>
