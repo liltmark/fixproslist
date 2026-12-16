@@ -276,7 +276,7 @@ function servicePage(s) {
 
   return "<!doctype html>\n<html lang=\"en\">\n" +
     headFor(title, desc, canonical, jsonLd) +
-    "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n</body>\n</html>\n";
+    "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n<script src=\"/assets/customer-quote.js\" defer></script></body>\n</html>\n";
 }
 
 /* ---------- write pages ---------- */
