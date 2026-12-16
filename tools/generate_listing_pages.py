@@ -73,7 +73,9 @@ PAGE_TEMPLATE = """<!doctype html>
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{meta_desc}" />
 <meta property="og:url" content="{page_url}" />
+<meta property="og:image" content="https://fixproslist.com/favicon-512.png" />
 <meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://fixproslist.com/favicon-512.png" />
 <meta name="twitter:title" content="{title}" />
 <meta name="twitter:description" content="{meta_desc}" />
 <link rel="icon" href="/favicon.ico" />
