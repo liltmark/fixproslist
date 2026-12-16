@@ -141,6 +141,7 @@
         page: location.href,
         _subject: "FixProsList quote request — " + String(data.get("service") || svc.label) + " — " + cityZip,
         _template: "table",
+        _captcha: "false",
         _honey: String(data.get("_honey") || "")
       };
       fetch("https://formsubmit.co/ajax/info@fixproslist.com", {
