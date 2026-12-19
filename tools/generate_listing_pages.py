@@ -472,6 +472,46 @@ def update_sitemap(repo_root, new_urls):
     return len(entries), added
 
 
+def update_search_index(repo_root):
+    """Rebuild Listing entries in search-index.json from listing/*.html.
+
+    Without this, new live listings never appear in site search
+    (Olivia/Epoxy Shine and Brick Tech both reported missing, 19 Dec 2026).
+    Non-listing entries (guides, services, cities) are kept as-is.
+    """
+    path = os.path.join(repo_root, "search-index.json")
+    with open(path, encoding="utf-8") as fh:
+        keep = [e for e in json.load(fh) if e.get("type") != "Listing"]
+    listings = []
+    out_dir = os.path.join(repo_root, "listing")
+    for fname in sorted(os.listdir(out_dir)):
+        if not fname.endswith(".html"):
+            continue
+        with open(os.path.join(out_dir, fname), encoding="utf-8", errors="ignore") as fh:
+            page = fh.read()
+        title = html.unescape(re.search(r"<title>(.*?)</title>", page, re.S).group(1)).strip()
+        m = re.match(r"(.+?) — (.+?) in (.+?), ([A-Z]{2}) \| FixProsList", title)
+        desc = re.search(r'<meta name="description" content="(.*?)"', page, re.S)
+        name, svc, city, st = m.groups() if m else (title, "", "", "")
+        listings.append({
+            "t": name, "u": "/listing/" + fname,
+            "d": html.unescape(desc.group(1)) if desc else "",
+            "type": "Listing", "cat": "%s · %s, %s" % (svc, city, st),
+            "kw": "%s %s %s pro contractor %s" % (svc, city, st, name),
+        })
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(keep + listings, fh, ensure_ascii=False)
+    search_page = os.path.join(repo_root, "search", "index.html")
+    with open(search_page, encoding="utf-8") as fh:
+        text = fh.read()
+    text = re.sub(r"\d+ guides, \d+ listings",
+                  lambda m: "%s guides, %d listings" % (m.group(0).split(" ")[0], len(listings)),
+                  text, count=1)
+    with open(search_page, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return len(listings)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true",
@@ -521,6 +561,7 @@ def main():
         urls = ["%s/listing/%s.html" % (SITE, s) for s in pages]
         total, added = update_sitemap(repo_root, urls)
         print("Sitemap: %d total entries, %d listing URLs newly added" % (total, added))
+        print("Search index: %d listing entries" % update_search_index(repo_root))
 
     for slug in pages:
         print("  %s/listing/%s.html" % (SITE, slug))
