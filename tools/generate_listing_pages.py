@@ -44,6 +44,22 @@ SB_KEY = os.environ.get(
     "FPL_SB_KEY", "sb_publishable_6TOXqypn-w_ZLl2plDnX4Q_ljYcbzj6"
 )
 SITE = "https://fixproslist.com"
+
+# Business-sent logo/photos, keyed by listing slug (no media column in the
+# DB yet). Only media the business itself sent for its listing goes here.
+LISTING_MEDIA = {
+    "epoxy-shine-woodland-park": {
+        "logo": "/assets/listings/epoxy-shine/logo.jpg",
+        "photos": [
+            ("/assets/listings/epoxy-shine/garage-flake.jpg",
+             "Epoxy Shine flake epoxy garage floor in Woodland Park, NJ"),
+            ("/assets/listings/epoxy-shine/metallic.jpg",
+             "Epoxy Shine metallic epoxy floor"),
+            ("/assets/listings/epoxy-shine/commercial.jpg",
+             "Epoxy Shine commercial epoxy flooring"),
+        ],
+    },
+}
 TODAY = date.today().isoformat()
 
 # Category slug -> human service label used in titles / headings.
@@ -73,9 +89,9 @@ PAGE_TEMPLATE = """<!doctype html>
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{meta_desc}" />
 <meta property="og:url" content="{page_url}" />
-<meta property="og:image" content="https://fixproslist.com/favicon-512.png" />
+<meta property="og:image" content="{og_image}" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:image" content="https://fixproslist.com/favicon-512.png" />
+<meta name="twitter:image" content="{og_image}" />
 <meta name="twitter:title" content="{title}" />
 <meta name="twitter:description" content="{meta_desc}" />
 <link rel="icon" href="/favicon.ico" />
@@ -102,6 +118,9 @@ PAGE_TEMPLATE = """<!doctype html>
           padding:14px 26px; border-radius:10px; text-decoration:none; margin:6px 0 22px; }}
   .cta:hover {{ background:#b23f10; }}
   .desc p {{ margin:0 0 14px; }}
+  .bizlogo {{ width:84px; height:84px; object-fit:cover; border-radius:14px; display:block; margin:0 0 14px; }}
+  .photos {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:18px 0; }}
+  .photos img {{ width:100%; height:230px; object-fit:cover; border-radius:12px; display:block; }}
   .card {{ background:#eef3f9; border:1px solid #c6d4e4; border-radius:12px; padding:18px 20px; margin:24px 0; }}
   .card h2 {{ font-family:'Archivo',sans-serif; font-size:20px; color:#123a66; margin:0 0 10px; }}
   .card ul {{ margin:0; padding-left:20px; }}
@@ -143,6 +162,7 @@ PAGE_TEMPLATE = """<!doctype html>
   <h1>{h1}</h1>
   <p class="bizname">{business_name}</p>
   <p class="meta">{service_label} &middot; {city}, {state}</p>
+{media_html}
 {call_button}
   <p class="call-note" style="font-size:13px;color:#6b7280;margin:-12px 0 18px">Calls may be routed through FixProsList partner lines.</p>
   <div class="desc">
@@ -153,7 +173,7 @@ PAGE_TEMPLATE = """<!doctype html>
     <ul>
       <li><strong>Service:</strong> {service_label}</li>
       <li><strong>Location:</strong> {city}, {state}</li>
-{phone_row}{website_row}
+{phone_row}{website_row}{hours_row}
       <li><strong>Listed on:</strong> FixProsList</li>
     </ul>
   </div>
@@ -387,6 +407,21 @@ def build_pages(listings, repo_root):
         else:
             related_html = ""
 
+        _hm = re.search(r"Hours:\s*([^.]+)\.", desc, re.I)
+        hours = _hm.group(1).strip() if _hm else ""
+        hours_row = ("      <li><strong>Hours:</strong> %s</li>\n" % html.escape(hours)) if hours else ""
+        _media = LISTING_MEDIA.get(lst["_slug"], {})
+        _parts = []
+        if _media.get("logo"):
+            _parts.append('  <img class="bizlogo" src="%s" alt="%s logo" loading="lazy" />'
+                          % (_media["logo"], html.escape(name, quote=True)))
+        if _media.get("photos"):
+            _parts.append('  <div class="photos">' + "".join(
+                '<img src="%s" alt="%s" loading="lazy" />' % (src, html.escape(alt, quote=True))
+                for src, alt in _media["photos"]) + "</div>")
+        media_html = "\n".join(_parts)
+        og_image = (SITE + _media["photos"][0][0]) if _media.get("photos") else SITE + "/favicon-512.png"
+
         ld = {
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
@@ -434,6 +469,9 @@ def build_pages(listings, repo_root):
             call_button=call_button,
             description_html=description_html,
             phone_row=phone_row,
+            hours_row=hours_row,
+            media_html=media_html,
+            og_image=og_image,
             website_row=website_row,
             related_html=related_html,
             service_lines_html=service_lines_html(service, phone),
