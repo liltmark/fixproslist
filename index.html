@@ -506,6 +506,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
   window.fplTrack = track;
 })();
 </script>
+<script src="/assets/listing-track.js"></script>
 </head>
 <body>
 
@@ -1392,6 +1393,7 @@ function adSlotHTML(){
     '<a class="btn btn-navy btn-sm" href="#/advertise">Advertise With Us</a></div></div>';
 }
 function telHref(phone){ return "tel:+1" + phone.replace(/\D/g,""); }
+function trackAttrs(l){ return ' data-listing-id="' + esc(l.id) + '" data-business="' + esc(l.business) + '" data-service="' + esc(l.service) + '" data-city="' + esc(l.city) + '" data-state="' + esc(l.state||"") + '" data-phone="' + esc(l.phone||"") + '"'; }
 
 /* ---------------- Rendering helpers ---------------- */
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -1403,8 +1405,8 @@ var WEB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function websiteHTML(l){
   if (!l.website) return "";
   if (l.tier === "advertised")
-    return '<a class="webbtn" href="' + esc(l.website) + '" target="_blank" rel="sponsored nofollow noopener">' + WEB_SVG + ' Visit Website</a>';
-  return '<a class="weblink" href="' + esc(l.website) + '" target="_blank" rel="nofollow noopener">Visit Website ↗</a>';
+    return '<a class="webbtn" href="' + esc(l.website) + '" target="_blank" rel="sponsored nofollow noopener"' + trackAttrs(l) + '>' + WEB_SVG + ' Visit Website</a>';
+  return '<a class="weblink" href="' + esc(l.website) + '" target="_blank" rel="nofollow noopener"' + trackAttrs(l) + '>Visit Website ↗</a>';
 }
 
 var TRACKED_LINES = {"8445781727":1,"8442110179":1,"8666874517":1,"8312931196":1,"3862966181":1,"3238311502":1,"8589550579":1,"3214780719":1,"3232188406":1,"7207940844":1,"4136031224":1,"8312826157":1,"9086630061":1,"6197030463":1,"6197327457":1,"7208328099":1,"4136031645":1,"3802371699":1,"9087318255":1,"7252262097":1,"6199271709":1,"7206640602":1,"4135008005":1,"3216410436":1,"9087408716":1,"3236772783":1,"6198331405":1,"3803330948":1,"8317037953":1,"6196799844":1,"6145434941":1,"6145434972":1,"7252521744":1,"8583410584":1,"6079001126":1,"6073180270":1,"8337543775":1,"8312827533":1,"6075759110":1,"8338207586":1,"3239162354":1,"8333605914":1,"8664923583":1,"7209640962":1,"7206400121":1,"7209150383":1,"7209537106":1,"7742163920":1,"4135090024":1,"4136031723":1,"4136031663":1,"4136031713":1,"4136031692":1,"4136031619":1,"9086630945":1,"6198537784":1};
@@ -1458,7 +1460,7 @@ function cardHTML(l){
     '<div class="badges">' + badge + '</div></div>' +
     '<div class="meta"><span>▸ ' + esc(l.area) + '</span><span>▸ ' + esc(l.hours) + '</span>' + openBadge(l.hours) + '</div>' +
     '<p class="about">' + esc(l.about.length > 190 ? l.about.slice(0,190).trim() + "…" : l.about) + '</p>' +
-    '<div class="actions"><a class="callbtn" href="' + telHref(l.phone) + '">' + PHONE_SVG + ' Call ' + esc(l.phone) + '</a>' +
+    '<div class="actions"><a class="callbtn" href="' + telHref(l.phone) + '"' + trackAttrs(l) + '>' + PHONE_SVG + ' Call ' + esc(l.phone) + '</a>' +
     websiteHTML(l) +
     '<a class="viewbtn" href="#/listing/' + l.id + '">View Listing</a></div>' + trackedNote(l.phone) + '</article>';
 }
@@ -1725,6 +1727,7 @@ function renderDetail(id){
     return;
   }
   var s = svc(l.service);
+  if (window.fplListingView) fplListingView(l);
   root.innerHTML =
     '<div class="crumbs"><a href="#/">Home</a> › <a href="#/browse">Browse Pros</a> › <a href="' + (String(l.city).toLowerCase() === "miami" ? '#/miami/' + s.slug : '#/browse') + '">' + esc(s.plural) + ' in ' + esc(l.city) + ', ' + esc(l.state) + '</a> › ' + esc(l.business) + '</div>' +
     '<div class="detail-head"><div class="top">' +
@@ -1742,13 +1745,13 @@ function renderDetail(id){
       '<h3 style="margin-top:22px">Reviews &amp; credentials</h3><p style="color:var(--ink2);margin:0">No rating or reviews are published for this listing on FixProsList yet, so we show none rather than invent them. Ask the pro for their license and insurance details before hiring. Hired them already? <a href="/leave-a-review/">Leave a review</a>.</p>' +
       '<p style="margin-top:26px"><a class="report" href="mailto:info@fixproslist.com?subject=Report%20listing%3A%20' + encodeURIComponent(l.business + " (" + l.id + ")") + '">Report this listing</a></p></div>' +
       '<div class="panel"><h3>Contact this pro</h3><div class="big-call">' +
-        '<a class="callbtn" href="' + telHref(l.phone) + '">' + PHONE_SVG + ' Call Now</a>' +
+        '<a class="callbtn" href="' + telHref(l.phone) + '"' + trackAttrs(l) + '>' + PHONE_SVG + ' Call Now</a>' +
         websiteHTML(l) +
         '<div class="num">' + esc(l.phone) + '</div>' +
         '<dl><div><dt>Service area</dt><dd>' + esc(l.area) + '</dd></div>' +
         '<div><dt>Hours</dt><dd>' + esc(l.hours) + '</dd></div>' +
         '<div><dt>Based in</dt><dd>' + esc(l.city) + ', ' + esc(l.state) + '</dd></div>' +
-        (l.website ? '<div><dt>Website</dt><dd><a href="' + esc(l.website) + '" target="_blank" rel="' + (l.tier==="advertised" ? "sponsored nofollow" : "nofollow") + ' noopener">' + esc(l.website.replace(/^https?:\/\//,"")) + '</a></dd></div>' : '') + '</dl>' +
+        (l.website ? '<div><dt>Website</dt><dd><a href="' + esc(l.website) + '" target="_blank" rel="' + (l.tier==="advertised" ? "sponsored nofollow" : "nofollow") + ' noopener"' + trackAttrs(l) + '>' + esc(l.website.replace(/^https?:\/\//,"")) + '</a></dd></div>' : '') + '</dl>' +
         '<p style="font-size:.85rem;color:var(--ink2);margin:0">' + (isTracked(l.phone) ? 'This is a tracked partner line — your call may be routed and recorded for quality and billing. ' : '') + 'FixProsList never takes advance payments.</p>' +
       '</div></div>' +
     '</div>' +

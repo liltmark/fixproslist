@@ -154,6 +154,7 @@ PAGE_TEMPLATE = """<!doctype html>
   window.fplTrack = track;
 }})();
 </script>
+<script src="/assets/listing-track.js"></script>
 </head>
 <body>
 <header class="site"><a class="brand" href="{site}/">Fix<span>Pros</span>List</a></header>
