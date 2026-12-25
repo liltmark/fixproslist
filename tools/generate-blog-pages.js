@@ -24,6 +24,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://fixproslist.com";
+const NOINDEX_SLUGS = new Set(["best-home-repair-services-how-to-judge", "find-a-contractor-for-home-improvement", "find-a-contractor-shortlist-and-checks", "home-repair-services-near-me-checklist", "how-much-does-a-plumber-cost-2026", "how-much-does-ac-installation-cost-2026", "how-much-does-roof-repair-cost-2026", "how-to-choose-a-contractor-for-renovation", "how-to-choose-a-home-improvement-contractor", "how-to-choose-a-plumbing-company", "how-to-choose-a-roofer", "how-to-choose-an-hvac-technician", "how-to-hire-a-concrete-contractor", "how-to-hire-a-deck-builder", "how-to-hire-a-drywall-installer", "how-to-hire-a-fence-contractor", "how-to-hire-a-handyman", "how-to-hire-a-house-painter", "how-to-hire-a-moving-company", "how-to-hire-a-pest-control-company", "how-to-hire-a-plumber", "how-to-hire-a-roofer", "how-to-hire-a-roofing-contractor", "how-to-hire-a-tree-removal-service", "how-to-hire-an-electrician", "how-to-hire-an-hvac-technician"]); // generic duplicates only; keep cost/problem/city+service strong (2026-12-26)
 const TODAY = new Date().toISOString().slice(0, 10); // sitemap lastmod for new entries
 
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -217,11 +218,11 @@ function articlePage(a) {
   // Related guides only (Stage 1 shell slimming): same category/service first,
   // then most recent others, max 8 — was all 174 article cards per post.
   const related = ARTICLES.filter((x) => x.slug !== a.slug &&
-    (x.category === a.category || x.service === a.service)).slice(0, 8);
-  if (related.length < 8) {
+    (x.category === a.category || x.service === a.service) && !NOINDEX_SLUGS.has(x.slug)).slice(0, 6);
+  if (related.length < 6) {
     for (const x of ARTICLES) {
-      if (related.length >= 8) break;
-      if (x.slug !== a.slug && related.indexOf(x) === -1) related.push(x);
+      if (related.length >= 6) break;
+      if (x.slug !== a.slug && !NOINDEX_SLUGS.has(x.slug) && related.indexOf(x) === -1) related.push(x);
     }
   }
   const body =
@@ -247,7 +248,7 @@ function articlePage(a) {
     '<div class="blog-grid">' + related.map(postCard).join("") + "</div></section>\n</div>";
 
   return "<!doctype html>\n<html lang=\"en\">\n" +
-    headFor(a.title + " | " + BRAND + " Blog", a.excerpt, canonical, image, JSON.stringify([ld, breadcrumbLd(a.title, canonical)], null, 2)) +
+    headFor(a.title + " | " + BRAND + " Blog", a.excerpt, canonical, image, JSON.stringify([ld, breadcrumbLd(a.title, canonical)], null, 2)).replace('</head>', (NOINDEX_SLUGS.has(a.slug) ? '<meta name="robots" content="noindex, follow" />\n' : '') + '</head>') +
     "\n<body>\n" + header + "\n<main>\n" + body + "\n</main>\n" + footer + "\n<script src=\"/assets/customer-quote.js\" defer></script></body>\n</html>\n";
 }
 
@@ -306,7 +307,7 @@ sm = sm.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
   return block;
 });
 let added = 0;
-const missing = ARTICLES.map((a) => a.slug).filter((s) => !presentSlugs.has(s));
+const missing = ARTICLES.map((a) => a.slug).filter((s) => !presentSlugs.has(s) && !NOINDEX_SLUGS.has(s));
 if (missing.length) {
   const blocks = missing.map((s) =>
     "  <url>\n    <loc>" + SITE + "/blog/" + s + "/</loc>\n    <lastmod>" + TODAY + "</lastmod>\n  </url>"

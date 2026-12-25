@@ -24,6 +24,10 @@ from datetime import date
 
 SITE = "https://fixproslist.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOINDEX_BLOG_SLUGS = ['best-home-repair-services-how-to-judge', 'find-a-contractor-for-home-improvement', 'find-a-contractor-shortlist-and-checks', 'home-repair-services-near-me-checklist', 'how-much-does-a-plumber-cost-2026', 'how-much-does-ac-installation-cost-2026', 'how-much-does-roof-repair-cost-2026', 'how-to-choose-a-contractor-for-renovation', 'how-to-choose-a-home-improvement-contractor', 'how-to-choose-a-plumbing-company', 'how-to-choose-a-roofer', 'how-to-choose-an-hvac-technician', 'how-to-hire-a-concrete-contractor', 'how-to-hire-a-deck-builder', 'how-to-hire-a-drywall-installer', 'how-to-hire-a-fence-contractor', 'how-to-hire-a-handyman', 'how-to-hire-a-house-painter', 'how-to-hire-a-moving-company', 'how-to-hire-a-pest-control-company', 'how-to-hire-a-plumber', 'how-to-hire-a-roofer', 'how-to-hire-a-roofing-contractor', 'how-to-hire-a-tree-removal-service', 'how-to-hire-an-electrician', 'how-to-hire-an-hvac-technician']
+# Category/tag archives and generic duplicate variants stay out of the
+# sitemap (owner order 2026-12-26: keep specific cost/problem/city+service
+# blogs strong, noindex generic template variants only).
 ROOT_PAGES = ["privacy.html", "terms.html", "partner-rules.html",
               "partner-system.html", "data-deletion.html",
               "about.html", "contact.html"]
@@ -53,13 +57,10 @@ def collect_urls():
         urls.append(SITE + "/blog/")
     if os.path.isdir(blog):
         for d in sorted(os.listdir(blog)):
+            if d in ("category", "tag") or d in NOINDEX_BLOG_SLUGS:
+                continue
             if os.path.isfile(os.path.join(blog, d, "index.html")):
                 urls.append(f"{SITE}/blog/{d}/")
-            sub = os.path.join(blog, d)
-            if os.path.isdir(sub):
-                for e in sorted(os.listdir(sub)):
-                    if os.path.isfile(os.path.join(sub, e, "index.html")):
-                        urls.append(f"{SITE}/blog/{d}/{e}/")
     listing = os.path.join(ROOT, "listing")
     if os.path.isdir(listing):
         for fn in sorted(os.listdir(listing)):
