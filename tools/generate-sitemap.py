@@ -25,13 +25,15 @@ from datetime import date
 SITE = "https://fixproslist.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_PAGES = ["privacy.html", "terms.html", "partner-rules.html",
-              "partner-system.html", "data-deletion.html"]
+              "partner-system.html", "data-deletion.html",
+              "about.html", "contact.html"]
 
 
 def collect_urls():
     urls = [SITE + "/"]
     for slug in ("bathroom-remodel-quotes", "replacement-windows-quotes",
-                 "leave-a-review", "claim-your-listing", "tools"):
+                 "leave-a-review", "claim-your-listing", "tools",
+                 "search", "cities", "service-lines", "services"):
         if os.path.isfile(os.path.join(ROOT, slug, "index.html")):
             urls.append(f"{SITE}/{slug}/")
     # Real city/service landing pages: /<city>/<service>/ (Miami pages
@@ -41,6 +43,8 @@ def collect_urls():
         city_dir = os.path.join(ROOT, city)
         if city in ("blog", "listing", "tools", "assets") or not os.path.isdir(city_dir):
             continue
+        if os.path.isfile(os.path.join(city_dir, "index.html")):
+            urls.append(f"{SITE}/{city}/")
         for d in sorted(os.listdir(city_dir)):
             if os.path.isfile(os.path.join(city_dir, d, "index.html")):
                 urls.append(f"{SITE}/{city}/{d}/")
@@ -51,6 +55,11 @@ def collect_urls():
         for d in sorted(os.listdir(blog)):
             if os.path.isfile(os.path.join(blog, d, "index.html")):
                 urls.append(f"{SITE}/blog/{d}/")
+            sub = os.path.join(blog, d)
+            if os.path.isdir(sub):
+                for e in sorted(os.listdir(sub)):
+                    if os.path.isfile(os.path.join(sub, e, "index.html")):
+                        urls.append(f"{SITE}/blog/{d}/{e}/")
     listing = os.path.join(ROOT, "listing")
     if os.path.isdir(listing):
         for fn in sorted(os.listdir(listing)):
@@ -79,7 +88,7 @@ def main():
             if loc and lm:
                 old_lastmod[loc.group(1)] = lm.group(1)
 
-    urls = collect_urls()
+    urls = list(dict.fromkeys(collect_urls()))
     assert not any("#" in u for u in urls), "hash URL leaked into sitemap"
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

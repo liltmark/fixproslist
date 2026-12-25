@@ -74,6 +74,7 @@ SERVICE_LABEL = {
     "painting": "Painting",
     "pest-control": "Pest Control",
     "flooring": "Flooring",
+    "carpet-cleaning": "Carpet Cleaning",
     "emergency": "Emergency Home Services",
 }
 
@@ -205,7 +206,7 @@ def slugify(text):
 # the correct service's main line; additional lines are listed by state.
 SERVICE_LINES = {'appliances': [['Appliance Repair', 'California', '(323) 831-1502', 'Office']], 'biohazard': [['Biohazard Cleanup', 'California', '(831) 703-7953', 'Shared']], 'dumpster': [['Dumpster & Porta Potty', 'California', '(619) 679-9844', 'Shared']], 'electrical': [['Electrical', 'Toll-free (US)', '(866) 687-4517', 'Office']], 'emergency': [['24/7 Emergency / General', 'Florida', '(386) 296-6181', 'Office']], 'flooring': [['Carpet & Flooring', 'Ohio', '(380) 333-0948', 'Shared']], 'foundation': [['Foundation Repair', 'Ohio', '(614) 543-4941', 'Shared']], 'garage-doors': [['Garage Doors', 'California', '(831) 293-1196', 'Office'], ['Garage Doors', 'Massachusetts', '(413) 603-1224', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 603-1645', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 500-8005', 'Hammad'], ['Garage Doors', 'California', '(323) 916-2354', 'Main'], ['Garage Doors', 'Toll-free (US)', '(833) 360-5914', 'Main'], ['Garage Doors', 'Massachusetts', '(774) 216-3920', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 509-0024', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 603-1723', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 603-1663', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 603-1713', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 603-1692', 'Owner'], ['Garage Doors', 'Massachusetts', '(413) 603-1619', 'Owner']], 'gutters': [['Gutters', 'Ohio', '(614) 543-4972', 'Shared']], 'hvac': [['HVAC', 'California', '(858) 955-0579', 'Office'], ['HVAC', 'California', '(619) 732-7457', 'Owner'], ['HVAC', 'California', '(619) 927-1709', 'Owner'], ['HVAC', 'California', '(619) 833-1405', 'Hammad'], ['HVAC', 'California', '(619) 853-7784', 'Owner']], 'painting': [['Painting', 'Florida', '(321) 478-0719', 'Office'], ['Painting', 'California', '(831) 282-6157', 'Owner'], ['Painting', 'Ohio', '(380) 237-1699', 'Owner'], ['Painting', 'Florida', '(321) 641-0436', 'Hammad'], ['Painting', 'California', '(831) 282-7533', 'Qaisar']], 'pest-control': [['Pest Control', 'California', '(323) 218-8406', 'Main'], ['Pest Control', 'California', '(619) 703-0463', 'Owner'], ['Pest Control', 'Nevada', '(725) 226-2097', 'Owner'], ['Pest Control', 'California', '(323) 677-2783', 'Hammad'], ['Pest Control', 'New York', '(607) 575-9110', 'Qaisar']], 'plumbing': [['Plumbing', 'Toll-free (US)', '(844) 578-1727', 'Office'], ['Plumbing', 'Colorado', '(720) 794-0844', 'Owner'], ['Plumbing', 'Colorado', '(720) 832-8099', 'Owner'], ['Plumbing', 'Colorado', '(720) 664-0602', 'Hammad'], ['Plumbing', 'Colorado', '(720) 964-0962', 'Owner'], ['Plumbing', 'Colorado', '(720) 640-0121', 'Owner'], ['Plumbing', 'Colorado', '(720) 915-0383', 'Owner'], ['Plumbing', 'Colorado', '(720) 953-7106', 'Owner']], 'roofing': [['Roofing', 'Toll-free (US)', '(844) 211-0179', 'Office'], ['Roofing', 'New Jersey', '(908) 663-0061', 'Owner'], ['Roofing', 'New Jersey', '(908) 731-8255', 'Owner'], ['Roofing', 'New Jersey', '(908) 740-8716', 'Hammad'], ['Roofing', 'Toll-free (US)', '(866) 492-3583', 'Main'], ['Roofing', 'New Jersey', '(908) 663-0945', 'Owner']], 'siding': [['Siding', 'Nevada', '(725) 252-1744', 'Shared']], 'solar': [['Solar', 'California', '(858) 341-0584', 'Shared']], 'water-damage': [['Water Damage / Fire / Mold', 'New York', '(607) 900-1126', 'Shared']], 'waterproofing': [['Waterproofing', 'New York', '(607) 318-0270', 'Shared']], 'windows': [['Windows', 'Toll-free (US)', '(833) 754-3775', 'Shared'], ['Windows', 'Toll-free (US)', '(833) 820-7586', 'Qaisar']]}
 SERVICE_PRIMARY = {'plumbing': '(844) 578-1727', 'roofing': '(844) 211-0179', 'electrical': '(866) 687-4517', 'garage-doors': '(831) 293-1196', 'emergency': '(386) 296-6181', 'appliances': '(323) 831-1502', 'hvac': '(858) 955-0579', 'painting': '(321) 478-0719', 'pest-control': '(323) 218-8406', 'flooring': '(380) 333-0948', 'windows': '(833) 754-3775', 'handyman': '(386) 296-6181'}
-CATEGORY_SLUG = {'Plumbing': 'plumbing', 'Roofing': 'roofing', 'Electrical': 'electrical', 'Garage Door': 'garage-doors', 'HVAC': 'hvac', 'Appliance Repair': 'appliances', 'Painting': 'painting', 'Pest Control': 'pest-control', 'Flooring': 'flooring', 'Handyman': 'handyman', 'Emergency Home Services': 'emergency'}
+CATEGORY_SLUG = {'Plumbing': 'plumbing', 'Roofing': 'roofing', 'Electrical': 'electrical', 'Garage Door': 'garage-doors', 'HVAC': 'hvac', 'Appliance Repair': 'appliances', 'Painting': 'painting', 'Pest Control': 'pest-control', 'Flooring': 'flooring', 'Handyman': 'handyman', 'Emergency Home Services': 'emergency', 'Carpet Cleaning': 'carpet-cleaning'}
 TRACKED_DIGITS = ['8334611' + '023',  # retired roofing line, guard only
  '3214780719', '3216410436', '3232188406', '3236772783', '3238311502', '3239162354', '3802371699', '3803330948', '3862966181', '4135008005', '4135090024', '4136031224', '4136031619', '4136031645', '4136031663', '4136031692', '4136031713', '4136031723', '6073180270', '6075759110', '6079001126', '6145434941', '6145434972', '6196799844', '6197030463', '6197327457', '6198331405', '6198537784', '6199271709', '7206400121', '7206640602', '7207940844', '7208328099', '7209150383', '7209537106', '7209640962', '7252262097', '7252521744', '7742163920', '8312826157', '8312827533', '8312931196', '8317037953', '8333605914', '8337543775', '8338207586', '8442110179', '8445781727', '8583410584', '8589550579', '8664923583', '8666874517', '9086630061', '9086630945', '9087318255', '9087408716']
 def service_lines_html(service_label, primary_phone):
@@ -239,11 +240,23 @@ def normalize_phone(phone, service_label):
     return phone
 
 def fetch_live_listings():
+    # Paginate: PostgREST caps a single response, so a plain fetch would
+    # silently truncate once live listings pass the cap.
+    rows, offset = [], 0
+    while True:
+        page = _fetch_page(offset)
+        rows.extend(page)
+        if len(page) < 1000:
+            return rows
+        offset += 1000
+
+
+def _fetch_page(offset):
     url = (
         SUPABASE_URL
         + "/rest/v1/listings?status=eq.live"
         + "&select=id,business_name,title,category,city,state,phone,website,description,created_at"
-        + "&order=created_at.asc"
+        + "&order=created_at.asc&limit=1000&offset=%d" % offset
     )
     # Prefer curl (some proxies mangle urllib's chunked reads); fall back to urllib.
     import shutil
@@ -300,7 +313,7 @@ def build_pages(listings, repo_root):
     # Assign unique slugs.
     used_slugs = {}
     for lst in listings:
-        base = slugify(lst["business_name"] + " " + (lst["city"] or ""))
+        base = lst.get("_slug_base") or slugify(lst["business_name"] + " " + (lst["city"] or ""))
         slug = base
         n = 2
         while slug in used_slugs:
@@ -551,6 +564,39 @@ def update_search_index(repo_root):
     return len(listings)
 
 
+def seed_listings(repo_root):
+    """The 10 EasyToFix Homes seed listings live only in index.html
+    (var LISTINGS), not in Supabase, so the DB fetch never sees them and
+    they had no static page / sitemap URL. Parse them from index.html so
+    Browse count and sitemap count stay in step."""
+    text = open(os.path.join(repo_root, "index.html"), encoding="utf-8").read()
+    m = re.search(r'var ABOUT_BASE = "([^"]*)"', text)
+    about_base = m.group(1) if m else ""
+    block = re.search(r"var LISTINGS = \[(.*?)\n\];", text, re.S)
+    out = []
+    if not block:
+        return out
+    for obj in re.findall(r"\{ id:.*?\}", block.group(1), re.S):
+        def field(name):
+            mm = re.search(name + r':"([^"]*)"', obj)
+            return mm.group(1) if mm else ""
+        about = re.search(r'about: ABOUT_BASE \+ "([^"]*)"', obj)
+        svc = field("service")
+        out.append({
+            "id": "seed-" + field("id"),
+            "business_name": field("business"),
+            "title": "",
+            "category": svc,
+            "city": field("city"),
+            "state": field("state"),
+            "phone": field("phone"),
+            "website": "https://easytofix.homes",
+            "description": (about_base + (about.group(1) if about else "")).strip(),
+            "_slug_base": slugify(field("business") + " " + svc + " " + field("city")),
+        })
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true",
@@ -560,6 +606,9 @@ def main():
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     listings = fetch_live_listings()
     print("Live listings fetched: %d" % len(listings))
+    seeds = seed_listings(repo_root)
+    print("Seed listings from index.html: %d" % len(seeds))
+    listings = listings + seeds
 
     if args.test:
         boulais = [l for l in listings if "boulais" in (l["business_name"] or "").lower()]
