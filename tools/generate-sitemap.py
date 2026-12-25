@@ -36,6 +36,7 @@ ROOT_PAGES = ["privacy.html", "terms.html", "partner-rules.html",
 def collect_urls():
     urls = [SITE + "/"]
     for slug in ("bathroom-remodel-quotes", "replacement-windows-quotes",
+                 "roofing-quotes", "hvac-quotes", "home-insurance-quotes",
                  "leave-a-review", "claim-your-listing", "tools",
                  "search", "cities", "service-lines", "services"):
         if os.path.isfile(os.path.join(ROOT, slug, "index.html")):
