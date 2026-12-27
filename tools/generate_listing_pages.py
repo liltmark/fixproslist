@@ -241,6 +241,11 @@ def normalize_phone(phone, service_label):
         return SERVICE_PRIMARY[slug]
     return phone
 
+# Owner-requested removals: never publish these listings again, even if
+# their database row is still marked live.
+REMOVED_LISTING_IDS = {"5df5555c-0d5b-440d-8a52-4464642cc520"}
+
+
 def fetch_live_listings():
     # Paginate: PostgREST caps a single response, so a plain fetch would
     # silently truncate once live listings pass the cap.
@@ -249,7 +254,7 @@ def fetch_live_listings():
         page = _fetch_page(offset)
         rows.extend(page)
         if len(page) < 1000:
-            return rows
+            return [r for r in rows if r.get("id") not in REMOVED_LISTING_IDS]
         offset += 1000
 
 
@@ -504,7 +509,11 @@ def update_sitemap(repo_root, new_urls):
     pairs = re.findall(r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?", existing)
     seen = set()
     entries = []
+    live_listing_urls = set(new_urls)
     for loc, lastmod in pairs:
+        # Drop sitemap entries for listings that are no longer published.
+        if "/listing/" in loc and loc not in live_listing_urls:
+            continue
         if loc not in seen:
             seen.add(loc)
             entries.append((loc, lastmod or TODAY))

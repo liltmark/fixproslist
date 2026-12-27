@@ -2536,7 +2536,9 @@ route();
         var known = {};
         LISTINGS.forEach(function(l){ known[l.id] = true; });
         var added = false;
+        var REMOVED_LISTINGS = {"5df5555c-0d5b-440d-8a52-4464642cc520": true}; /* owner-requested removals */
         res.data.forEach(function(r){
+          if (REMOVED_LISTINGS[r.id]) return;
           var id = "db-" + r.id;
           if (known[id]) return;
           LISTINGS.push({
