@@ -87,20 +87,20 @@ EVENTS = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-TH7
 
 STYLE = """  * { box-sizing: border-box; }
   body { margin:0; font-family:'Public Sans',system-ui,sans-serif; color:#1f2937; background:#fff; line-height:1.6; }
-  header.site { background:#262019; padding:14px 20px; }
+  header.site { background:#9c4a6d; padding:14px 20px; }
   header.site a.brand { color:#fff; font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; text-decoration:none; }
   header.site a.brand span { color:#ffb287; }
   main { max-width:860px; margin:0 auto; padding:28px 20px 48px; }
   .crumb { font-size:14px; color:#6b7280; margin-bottom:10px; }
-  .crumb a { color:#262019; }
-  h1 { font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; line-height:1.2; color:#262019; margin:0 0 12px; }
-  .cta { display:inline-block; background:#7a5a06; color:#fff; font-weight:700; font-size:18px;
+  .crumb a { color:#9c4a6d; }
+  h1 { font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; line-height:1.2; color:#9c4a6d; margin:0 0 12px; }
+  .cta { display:inline-block; background:#b02a5a; color:#fff; font-weight:700; font-size:18px;
           padding:14px 26px; border-radius:10px; text-decoration:none; margin:6px 0 8px; }
   .cta:hover { background:#b23f10; }
   .call-note { font-size:13px; color:#6b7280; margin:0 0 18px; }
   .pro { border:1px solid #c6d4e4; border-radius:12px; padding:16px 18px; margin:0 0 14px; background:#fbfdff; }
   .pro h3 { margin:0 0 6px; font-size:19px; }
-  .pro h3 a { color:#262019; text-decoration:none; }
+  .pro h3 a { color:#9c4a6d; text-decoration:none; }
   .pro p { margin:0 0 8px; }
   ul.links { padding-left:18px; }
   footer.site { border-top:1px solid #e5e7eb; padding:18px 20px; font-size:14px; color:#6b7280; }"""
