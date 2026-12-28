@@ -148,6 +148,9 @@ section.block{padding:52px 0}
 .callbtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 18px}
 .callbtn:hover{background:#d14f16}
 .callbtn svg{width:17px;height:17px}
+.polyares-quote-button{display:inline-flex;align-items:center;gap:8px;background:#177245;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 18px}
+.polyares-quote-button:hover{background:#125c37}
+.big-call .polyares-quote-button{justify-content:center;font-size:1.08rem;padding:15px}
 .viewbtn{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--ink)}
 .viewbtn:hover{border-color:var(--ink2)}
 .webbtn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 18px}
@@ -507,6 +510,7 @@ footer .fine{color:var(--ink2);font-size:.88rem;max-width:520px}
 })();
 </script>
 <script src="/assets/listing-track.js"></script>
+<script src="//leads.leadsmartinc.com/js/embed.js?api_key=eccf4c0a34a64a1d8f53f9a2c7b6e501&affiliate_source=mumudsgd1&buttons=btn-success"></script>
 </head>
 <body>
 
@@ -1395,6 +1399,14 @@ function adSlotHTML(){
     '<a class="btn btn-navy btn-sm" href="#/advertise">Advertise With Us</a></div></div>';
 }
 function telHref(phone){ return "tel:+1" + phone.replace(/\D/g,""); }
+/* LeadSmart lead form (owner order 29 Dec 2026): customer fills form, lead goes to our LeadSmart account. */
+var LEADSMART_CAT = {"painting":12,"plumbing":1,"roofing":15,"hvac":8,"electrical":10,"garage-doors":33,"appliances":207,"windows":30,"bathroom":23,"pest-control":37};
+function leadFormHTML(service){
+  var cat = LEADSMART_CAT[service];
+  if (!cat) return "";
+  return '<a href="//leads.leadsmartinc.com/?api_key=eccf4c0a34a64a1d8f53f9a2c7b6e501&affiliate_source=mumudsgd1&category=' + cat + '&funnel=3&buttons=btn-success&step=1" class="polyares-quote-button btn btn-success btn-large">Get a Free Estimate</a>';
+}
+
 function trackAttrs(l){ return ' data-listing-id="' + esc(l.id) + '" data-business="' + esc(l.business) + '" data-service="' + esc(l.service) + '" data-city="' + esc(l.city) + '" data-state="' + esc(l.state||"") + '" data-phone="' + esc(l.phone||"") + '"'; }
 
 /* ---------------- Rendering helpers ---------------- */
@@ -1463,6 +1475,7 @@ function cardHTML(l){
     '<div class="meta"><span>▸ ' + esc(l.area) + '</span><span>▸ ' + esc(l.hours) + '</span>' + openBadge(l.hours) + '</div>' +
     '<p class="about">' + esc(l.about.length > 190 ? l.about.slice(0,190).trim() + "…" : l.about) + '</p>' +
     '<div class="actions"><a class="callbtn" href="' + telHref(l.phone) + '"' + trackAttrs(l) + '>' + PHONE_SVG + ' Call ' + esc(l.phone) + '</a>' +
+    leadFormHTML(l.service) +
     websiteHTML(l) +
     '<a class="viewbtn" href="#/listing/' + l.id + '">View Listing</a></div>' + trackedNote(l.phone) + '</article>';
 }
@@ -1748,6 +1761,7 @@ function renderDetail(id){
       '<p style="margin-top:26px"><a class="report" href="mailto:info@fixproslist.com?subject=Report%20listing%3A%20' + encodeURIComponent(l.business + " (" + l.id + ")") + '">Report this listing</a></p></div>' +
       '<div class="panel"><h3>Contact this pro</h3><div class="big-call">' +
         '<a class="callbtn" href="' + telHref(l.phone) + '"' + trackAttrs(l) + '>' + PHONE_SVG + ' Call Now</a>' +
+        leadFormHTML(l.service) +
         websiteHTML(l) +
         '<div class="num">' + esc(l.phone) + '</div>' +
         '<dl><div><dt>Service area</dt><dd>' + esc(l.area) + '</dd></div>' +
