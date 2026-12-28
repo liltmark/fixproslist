@@ -114,21 +114,21 @@
 </script>
 <style>
 :root{
-  --bg:#fff7fa; --surface:#ffffff; --surface2:#fdeef4;
-  --ink:#15222f; --ink2:#4a5a6a; --line:#f3d3e0;
-  --navy:#7a2e4d; --navy2:#9c4a6d;
-  --accent:#d6336c; --accent-ink:#ffffff;
-  --gold:#d6336c; --gold-bg:#fdeef4;
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eceff3;
+  --ink:#15222f; --ink2:#4a5a6a; --line:#d8dee5;
+  --navy:#0a0a0a; --navy2:#262019;
+  --accent:#9a7209; --accent-ink:#ffffff;
+  --gold:#b97d0a; --gold-bg:#fdf3dd;
   --good:#177245; --good-bg:#e3f2e8;
   --radius:14px;
-  --shadow:0 10px 30px rgba(214,51,108,.10);
+  --shadow:0 10px 30px rgba(13,43,77,.10);
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0b1219; --surface:#131e29; --surface2:#1a2836;
     --ink:#e8eef4; --ink2:#a7b6c4; --line:#2a3a4a;
-    --navy:#5c2138; --navy2:#9c4a6d;
-    --gold:#f2a7c3; --gold-bg:#3d1f2c;
+    --navy:#000000; --navy2:#262019;
+    --gold:#e3aa2e; --gold-bg:#2e2410;
     --good:#4cc084; --good-bg:#12291d;
     --shadow:0 10px 30px rgba(0,0,0,.45);
   }
@@ -159,7 +159,7 @@ nav.main a:hover{background:var(--surface2)}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;font-size:.98rem;transition:transform .06s ease, background .15s ease}
 .btn:active{transform:translateY(1px)}
 .btn-accent{background:var(--accent);color:var(--accent-ink)}
-.btn-accent:hover{background:#b02a5a}
+.btn-accent:hover{background:#7a5a06}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:var(--navy2)}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -233,7 +233,7 @@ section.block{padding:52px 0}
 .badge-open{background:var(--good-bg);color:var(--good)}
 .card .actions{display:flex;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
 .callbtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 18px}
-.callbtn:hover{background:#b02a5a}
+.callbtn:hover{background:#7a5a06}
 .callbtn svg{width:17px;height:17px}
 .viewbtn{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--ink)}
 .viewbtn:hover{border-color:var(--ink2)}
