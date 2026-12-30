@@ -6,6 +6,10 @@
 <title>My Account — Sign Up, Log In, Jobs & Listings | FixProsList</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://fixproslist.com/partner.html">
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="description" content="Your free FixProsList account: sign up once with an email code, post jobs, add listings in any category, and track every status.">
 <style>
   :root{ --blue:#0d2b4d; --blue-dark:#123a66; --accent:#e85d1f; --ink:#16303f; --muted:#5b7183; --line:#d7e3ec; --bg:#f4f8fb; --ok:#0d7a3f; --warn:#9a6a00; --err:#b3261e; }
@@ -69,6 +73,8 @@
   .badge.paused{ background:#fdecea; color:var(--err); border:1px solid #f3c2bf; }
   .badge.active{ background:#e7f6ee; color:var(--ok); border:1px solid #bfe6cf; }
   @media (max-width:560px){ .calls-table th:nth-child(2), .calls-table td:nth-child(2){ display:none; } }
+
+  h2.screen-title{ font-size:21px; margin:0 0 6px; }
 </style>
 <!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-TH73MX1N8C"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-TH73MX1N8C");</script><!-- FixProsList conversion events (SEO Stage 1, 2026-12-11) -->
 <script>
@@ -137,7 +143,7 @@
 
     <!-- STEP 2: enter code -->
     <div id="stepCode" class="hidden">
-      <h1>Enter your code</h1>
+      <h2 class="screen-title">Enter your code</h2>
       <p class="sub">We sent a 6-digit code to <b id="codeEmailShown"></b>. It can take a minute to arrive — check Spam/Promotions too.</p>
       <label for="fCode">6-digit code</label>
       <input id="fCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
@@ -148,7 +154,7 @@
 
     <!-- STEP 2b: complete profile (login before profile existed) -->
     <div id="stepProfile" class="hidden">
-      <h1>Complete your profile</h1>
+      <h2 class="screen-title">Complete your profile</h2>
       <p class="sub">One last step — tell us who you are so your account can be reviewed.</p>
       <label for="pName">Your full name</label>
       <input id="pName" type="text" autocomplete="name">
@@ -164,7 +170,7 @@
   <!-- DASHBOARD VIEW -->
   <div id="dashWrap" class="hidden">
     <div class="card" id="profileCard">
-      <h1>My Account</h1>
+      <h2 class="screen-title">My Account</h2>
       <p class="sub">Your FixProsList account. Log in any time with your email code to check your jobs and listings.</p>
       <div class="row"><span>Full name</span><span id="vName">—</span></div>
       <div class="row"><span>Email</span><span id="vEmail">—</span></div>
