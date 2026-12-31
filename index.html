@@ -2516,7 +2516,24 @@ route();
     titleTaken(title, city).then(function(taken){
       if (taken) throw new Error("That listing title is already used - every title must be unique. Please change the angle or wording and submit again.");
       if (btn) btn.textContent = "Sending...";
-      if (!user) return fireFormSubmit(addForm, "listing");
+      if (!user){
+        return sb.from("listings").insert({
+          owner_id: null, email: ($("af-email") ? $("af-email").value.trim() : "") || null,
+          business_name: $("af-name").value.trim(),
+          contact_name: $("af-contact").value.trim() || null,
+          title: title,
+          category: $("af-service").value,
+          city: city,
+          state: $("af-state").value.trim().toUpperCase() || null,
+          phone: $("af-phone").value.trim(),
+          website: $("af-website").value.trim() || null,
+          description: $("af-desc").value.trim(),
+          status: "pending"
+        }).then(function(res){
+          if (res.error) throw new Error(res.error.message);
+          return fireFormSubmit(addForm, "listing").catch(function(){ return null; });
+        });
+      }
       return sb.from("listings").insert({
         owner_id: user.id, email: user.email,
         business_name: $("af-name").value.trim(),
