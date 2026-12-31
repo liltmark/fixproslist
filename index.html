@@ -2414,8 +2414,8 @@ route();
     }
     var ag = $("add-gate"), ac = $("add-card");
     if (ag && ac){
-      ag.style.display = user ? "none" : "block";
-      ac.style.display = user ? "" : "none";
+      ag.style.display = "none";
+      ac.style.display = "";
       if (user && profile){
         var cn = $("af-contact"); if (cn && !cn.value) cn.value = profile.full_name || "";
         var em = $("af-email"); if (em && !em.value) em.value = user.email || "";
@@ -2507,7 +2507,6 @@ route();
   var addForm = $("add-form");
   if (addForm) addForm.addEventListener("submit", function(e){
     e.preventDefault();
-    if (!user){ applyGates(); window.scrollTo(0, 0); return; }
     if (!addForm.checkValidity()){ addForm.reportValidity(); return; }
     var btn = addForm.querySelector('button[type="submit"]');
     var btnText = btn ? btn.textContent : "";
@@ -2517,6 +2516,7 @@ route();
     titleTaken(title, city).then(function(taken){
       if (taken) throw new Error("That listing title is already used - every title must be unique. Please change the angle or wording and submit again.");
       if (btn) btn.textContent = "Sending...";
+      if (!user) return fireFormSubmit(addForm, "listing");
       return sb.from("listings").insert({
         owner_id: user.id, email: user.email,
         business_name: $("af-name").value.trim(),
